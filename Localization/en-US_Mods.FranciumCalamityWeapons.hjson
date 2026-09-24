@@ -472,8 +472,8 @@ Items: {
 	}
 
 	AstralScepter: {
-		DisplayName: Astral Scepter
-		Tooltip: ""
+		DisplayName: Twinkle-Ping Prophecy
+		Tooltip: Creates an astral burst on the cursor that spreads the Astral Infection and releases 5 astral crystals.
 	}
 
 	UnfathomableConglomeration: {
@@ -486,9 +486,9 @@ Items: {
 			[i:DestroyerTest/ShadeHeart]26% increased all-class damage.
 			[i:DestroyerTest/ShadeHeart]All classes ignore 37 points of enemy defense.
 			[i:DestroyerTest/ShadeHeart]21% Incoming Damage Reduction.
+			[i:DestroyerTest/ShadeHeart]Minions have a chance to release 6 rotten stars on hit that inflict several debuffs. The chance gets lower with more minions summoned.
 			[i:DestroyerTest/ShadeHeart]You Emit Light.
 			[i:DestroyerTest/ShadeHeart][i:CalamityMod/TheAmalgam] Taking damage confuses nearby enemies, spawns a dank creeper, and releases 4 Rotten Stars that inflict several debuffs.
-
 			[i:CalamityMod/TheAmalgam] The dank creeper flies above you, exploding into several shaderain clouds
 			[i:CalamityMod/TheAmalgam] All attacks inflict a variety of debuffs, 225% increased elemental debuff damage.
 			[i:CalamityMod/TheAmalgam] Most buffs last twice as long, and persist after dying.
@@ -506,6 +506,25 @@ Items: {
 			Scepter Class and Thrower Class critical strikes have a 1 in 3 chance to create a burst of God Slayer Fire.
 			Bursts inflict God Slayer Inferno for 10 seconds and Galvanic Corrosion for 5 seconds.
 			'''
+	}
+
+	Rigel: {
+		DisplayName: Rigel
+		Tooltip: ""
+	}
+
+	StatigelStrideVisor: {
+		DisplayName: Statigel Stride Visor
+		Tooltip: ""
+	}
+
+	CrashCourse: {
+		DisplayName: Crash Course
+		Tooltip:
+		'''
+		Calls two meteors to smash into one another, inflicting Descendant Inferno and spreading the Astral Infection.
+		On collision, the meteors break into a spray of molten slag that homes in on enemies and ignites them.
+		'''
 	}
 }
 
@@ -621,6 +640,14 @@ Projectiles: {
 	AstralScepterThrown.DisplayName: Astral Scepter Thrown
 	RottenStar.DisplayName: Rotten Star
 	CharmOfEgoExplosion.DisplayName: Charm Of Ego Explosion
+	RigelThrown.DisplayName: Rigel Thrown
+	HeavenlyBaizThrown.DisplayName: Heavenly Baiz Thrown
+	AstralPing.DisplayName: Astral Ping
+	Classless.AstralPingCrystal.DisplayName: Astral Ping Crystal
+	CrashCourseExplosion.DisplayName: Crash Course Explosion
+	CrashCourseMeteor.DisplayName: Crash Course Meteor
+	CrashCoursePing.DisplayName: Crash Course Ping
+	CrashCourseThrown.DisplayName: Crash Course Thrown
 }
 
 UI.OverlordChargeBar: Overlord Hit Count

@@ -1,32 +1,14 @@
-﻿
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles;
+﻿using CalamityMod.Items.Materials;
+using CalamityMod.Items.Placeables.Abyss;
+using DestroyerTest.Rarity;
+using FranciumCalamityWeapons.Content.Buffs;
+using FranciumCalamityWeapons.Content.Projectiles.NightGazer;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
-using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
-using DestroyerTest.Rarity;
-using DestroyerTest.Common;
-using DestroyerTest.Content.SummonItems;
-using DestroyerTest.Content.MeleeWeapons;
-
-using Terraria.Localization;
-using DestroyerTest.Content.Entities;
-using System.Linq;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.Weapon.Summon;
-using FranciumCalamityWeapons.Content.Buffs;
-using FranciumCalamityWeapons.Content.Projectiles.NightGazer;
-using CalamityMod.Items.Placeables.Abyss;
-using CalamityMod.Items.Materials;
 
 namespace FranciumCalamityWeapons.Content.Summon
 {

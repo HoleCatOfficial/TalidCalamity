@@ -1,14 +1,10 @@
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using ReLogic.Content;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
-using Terraria.ModLoader.Config;
 
 namespace FranciumCalamityWeapons.Common
 {

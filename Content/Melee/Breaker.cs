@@ -1,24 +1,19 @@
+using System.Collections.Generic;
 using CalamityMod;
 using CalamityMod.CustomRecipes;
-using CalamityMod.Items;
 using CalamityMod.Items.Materials;
 using CalamityMod.World;
-using FranciumCalamityWeapons.Content.Projectiles;
 using FranciumCalamityWeapons.Content.Projectiles.Arsenal;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
 using Terraria;
-using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FranciumCalamityWeapons.Content.Melee
 {
-	public class Breaker : ModItem
-	{
+    public class Breaker : ModItem
+    {
         public int HitCount = 0;
         public int DecayTimer = 180;
         public override void SetStaticDefaults()
@@ -90,4 +85,4 @@ namespace FranciumCalamityWeapons.Content.Melee
             .Register();
         }
     }
-} 
+}

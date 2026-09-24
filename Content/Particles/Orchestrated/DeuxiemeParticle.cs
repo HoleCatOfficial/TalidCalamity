@@ -2,13 +2,9 @@
 using DestroyerTest.Common;
 using DestroyerTest.Content.Particles;
 using FranciumCalamityWeapons.Common;
-using InnoVault.PRT;
+
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using OpusLib;
-using Terraria;
 using Terraria.Graphics.Renderers;
-using Terraria.ModLoader;
 
 namespace FranciumCalamityWeapons.Content.Particles.Orchestrated
 {

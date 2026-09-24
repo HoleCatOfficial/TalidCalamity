@@ -1,11 +1,7 @@
-using CalamityMod;
 using CalamityMod.Items.LoreItems;
 using DestroyerTest.Rarity;
-using System.Collections.Generic;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FranciumCalamityWeapons.Content.CalLoreItems
@@ -31,5 +27,5 @@ namespace FranciumCalamityWeapons.Content.CalLoreItems
 
     }
 
-    
+
 }

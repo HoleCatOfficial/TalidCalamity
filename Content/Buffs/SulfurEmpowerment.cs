@@ -9,29 +9,29 @@ using Terraria.ModLoader;
 namespace FranciumCalamityWeapons.Content.Buffs
 {
 
-	public class SulfurEmpowerment : ModBuff
-	{
-		public override void SetStaticDefaults() 
+    public class SulfurEmpowerment : ModBuff
+    {
+        public override void SetStaticDefaults()
         {
-			Main.debuff[Type] = false; 
-			Main.pvpBuff[Type] = true;
-			Main.buffNoSave[Type] = true; 
-			BuffID.Sets.LongerExpertDebuff[Type] = true;
+            Main.debuff[Type] = false;
+            Main.pvpBuff[Type] = true;
+            Main.buffNoSave[Type] = true;
+            BuffID.Sets.LongerExpertDebuff[Type] = true;
             Main.buffNoTimeDisplay[Type] = true;
-		}
+        }
 
-		public override void Update(Player player, ref int buffIndex)
+        public override void Update(Player player, ref int buffIndex)
         {
             if (player.TryGetModPlayer<SEPlayer>(out var Sulfur))
             {
                 Sulfur.Active = true;
             }
         }
-	}
+    }
 
-	public class SEPlayer : ModPlayer
-	{
-		public bool Active = false;
+    public class SEPlayer : ModPlayer
+    {
+        public bool Active = false;
         public override void ResetEffects()
         {
             Active = false;
@@ -51,7 +51,7 @@ namespace FranciumCalamityWeapons.Content.Buffs
                 Player.GetDamage(ModContent.GetInstance<ScepterClass>()) *= 1.16f;
             }
         }
-	}
+    }
 
     public class SEOwnedProjectile : GlobalProjectile
     {

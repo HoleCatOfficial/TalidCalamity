@@ -1,69 +1,48 @@
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.MeleeWeapons;
+using BreadLibrary.Core.Graphics.Particles;
+using CalamityMod;
+using CalamityMod.Items.Accessories;
+using CalamityMod.Items.Materials;
+using DestroyerTest;
+using DestroyerTest.Common;
 using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Resources.Cloths;
-using DestroyerTest.Content.SummonItems;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Rarity;
+using DestroyerTest.Rarity.Scepter;
+using FranciumCalamityWeapons.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using OpusLib;
+using OpusLib.Content.Particles;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using System;
-using InnoVault.PRT;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles;
-using Terraria.Audio;
-using CalamityMod.Items.Armor.Tarragon;
-using CalamityMod.Items.Materials;
-using CalamityMod.Buffs.StatDebuffs;
-using CalamityMod.Dusts;
-using OpusLib;
-using DestroyerTest;
-using Microsoft.Build.Evaluation;
-using CalamityMod.Items.Armor.Silva;
-using CalamityMod.Items.Placeables;
-using CalamityMod.Tiles.Furniture.CraftingStations;
-using CalamityMod;
-using FranciumCalamityWeapons.Content.Buffs;
-using CalamityMod.Items.Placeables.Abyss;
-using FranciumCalamityWeapons.Content.Equips.NecroplasmSet;
-using DestroyerTest.Content.Equips;
-using CalamityMod.Items.Accessories;
-using DestroyerTest.Rarity.Scepter;
-using Terraria.GameContent;
-using BreadLibrary.Core.Graphics.Particles;
-using OpusLib.Content.Particles;
 
 namespace FranciumCalamityWeapons.Content.Equips.NecroplasmSet
 {
 
-	[AutoloadEquip(EquipType.Head)]
-	public class NecrokidHead : ModItem
-	{
-		public override void SetStaticDefaults()
-		{
-			ArmorIDs.Head.Sets.DrawHead[Item.headSlot] = false;
+    [AutoloadEquip(EquipType.Head)]
+    public class NecrokidHead : ModItem
+    {
+        public override void SetStaticDefaults()
+        {
+            ArmorIDs.Head.Sets.DrawHead[Item.headSlot] = false;
             CustomItemSets.DevItem[Type] = true;
-		}
+        }
 
-		public override void SetDefaults()
-		{
-			Item.width = 30;
-			Item.height = 26;
-			Item.value = Item.sellPrice(gold: 1);
-			Item.rare = ModContent.RarityType<IncarnadineRarity>();
-			Item.defense = 24;
-		}
+        public override void SetDefaults()
+        {
+            Item.width = 30;
+            Item.height = 26;
+            Item.value = Item.sellPrice(gold: 1);
+            Item.rare = ModContent.RarityType<IncarnadineRarity>();
+            Item.defense = 24;
+        }
 
-		public override bool IsArmorSet(Item head, Item body, Item legs)
-		{
-			return body.type == ModContent.ItemType<NecrokidPlates>() && legs.type == ModContent.ItemType<NecrokidBoots>();
-		}
+        public override bool IsArmorSet(Item head, Item body, Item legs)
+        {
+            return body.type == ModContent.ItemType<NecrokidPlates>() && legs.type == ModContent.ItemType<NecrokidBoots>();
+        }
 
         public override void UpdateEquip(Player player)
         {
@@ -81,21 +60,21 @@ namespace FranciumCalamityWeapons.Content.Equips.NecroplasmSet
             }
         }
 
-		public override void ArmorSetShadows(Player player)
+        public override void ArmorSetShadows(Player player)
         {
             player.armorEffectDrawShadow = true;
         }
 
-		public override void AddRecipes()
-		{
+        public override void AddRecipes()
+        {
             CreateRecipe()
-				.AddIngredient<Necroplasm>(20)
+                .AddIngredient<Necroplasm>(20)
                 .AddIngredient<CounterScarf>()
                 .AddIngredient<ReaperTooth>(1)
-				.AddTile(TileID.MythrilAnvil)
-				.Register();
-		}
-	}
+                .AddTile(TileID.MythrilAnvil)
+                .Register();
+        }
+    }
 
     public class NecrokidPlayer : ModPlayer
     {
@@ -126,7 +105,7 @@ namespace FranciumCalamityWeapons.Content.Equips.NecroplasmSet
         {
             if (Active)
             {
-                if(CurrentCharge >= MaxCharge)
+                if (CurrentCharge >= MaxCharge)
                 {
                     if (!Sound1)
                     {
@@ -206,7 +185,7 @@ namespace FranciumCalamityWeapons.Content.Equips.NecroplasmSet
                     if (Necro.CurrentCharge < NecrokidPlayer.MaxCharge && Necro.Cooldown <= 0)
                     {
                         Necro.CurrentCharge++;
-                        Necro.ChargeDecayTimer = 180; 
+                        Necro.ChargeDecayTimer = 180;
                     }
                 }
             }

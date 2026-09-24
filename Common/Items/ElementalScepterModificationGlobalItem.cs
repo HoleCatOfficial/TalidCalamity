@@ -1,14 +1,6 @@
-using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using CalamityMod.Items.Weapons.Melee;
-using CalamityMod.Projectiles.Melee.Spears;
 using DestroyerTest.Content.Scepter;
-using FranciumCalamityWeapons.Content.Scepter;
 using Terraria;
-using Terraria.Audio;
-using Terraria.DataStructures;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FranciumCalamityWeapons.Common.Items

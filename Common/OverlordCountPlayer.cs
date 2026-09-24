@@ -1,27 +1,20 @@
-using CalamityMod.Projectiles.Magic;
-using CalamityMod.Projectiles.Typeless;
-using DestroyerTest.Content.RiftArsenal;
 using FranciumCalamityWeapons.Content.Melee;
 using Microsoft.Xna.Framework;
-using System;
-using System.IO;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FranciumCalamityWeapons.Common
 {
-	public class OverlordCountPlayer : ModPlayer
-	{
-		// Here we create a custom resource, similar to mana or health.
-		// Creating some variables to define the current value of our example resource as well as the current maximum value. We also include a temporary max value, as well as some variables to handle the natural regeneration of this resource.
-		public int HitCount; // Current value of our example resource
-		public const int DefaultMaximum = 35; // Default maximum value of example resource
-		public int HitThreshold; // Buffer variable that is used to reset maximum resource to default value in ResetDefaults().
-		public int HitThreshold2; // Maximum amount of our example resource. We will change that variable to increase maximum amount of our resource
-		public float Decay; // By changing that variable we can increase/decrease regeneration rate of our resource
+    public class OverlordCountPlayer : ModPlayer
+    {
+        // Here we create a custom resource, similar to mana or health.
+        // Creating some variables to define the current value of our example resource as well as the current maximum value. We also include a temporary max value, as well as some variables to handle the natural regeneration of this resource.
+        public int HitCount; // Current value of our example resource
+        public const int DefaultMaximum = 35; // Default maximum value of example resource
+        public int HitThreshold; // Buffer variable that is used to reset maximum resource to default value in ResetDefaults().
+        public int HitThreshold2; // Maximum amount of our example resource. We will change that variable to increase maximum amount of our resource
+        public float Decay; // By changing that variable we can increase/decrease regeneration rate of our resource
 
         public int DecayStartTimer = 0;
         // In order to make the Example Resource example straightforward, several things have been left out that would be needed for a fully functional resource similar to mana and health. 
@@ -34,25 +27,29 @@ namespace FranciumCalamityWeapons.Common
             HitThreshold = DefaultMaximum;
         }
 
-		public override void ResetEffects() {
-			ResetVariables();
-		}
+        public override void ResetEffects()
+        {
+            ResetVariables();
+        }
 
-		public override void UpdateDead() {
-			ResetVariables();
-		}
+        public override void UpdateDead()
+        {
+            ResetVariables();
+        }
 
-		// We need this to ensure that regeneration rate and maximum amount are reset to default values after increasing when conditions are no longer satisfied (e.g. we unequip an accessory that increases our resource)
-		private void ResetVariables() {
-			Decay = 0f;
-			HitThreshold2 = HitThreshold;
-		}
+        // We need this to ensure that regeneration rate and maximum amount are reset to default values after increasing when conditions are no longer satisfied (e.g. we unequip an accessory that increases our resource)
+        private void ResetVariables()
+        {
+            Decay = 0f;
+            HitThreshold2 = HitThreshold;
+        }
 
-		public override void PostUpdateMiscEffects() {
-			UpdateResource();
-		}
+        public override void PostUpdateMiscEffects()
+        {
+            UpdateResource();
+        }
 
-		public override void PostUpdate()
+        public override void PostUpdate()
         {
             Player player = Main.LocalPlayer;
 
@@ -63,7 +60,7 @@ namespace FranciumCalamityWeapons.Common
             {
                 DecayStartTimer++;
 
-                if (DecayStartTimer >= 120) 
+                if (DecayStartTimer >= 120)
                 {
                     HitCount--;
                     DecayStartTimer = 0;
@@ -74,23 +71,26 @@ namespace FranciumCalamityWeapons.Common
         public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
         {
             if (drawInfo.drawPlayer.HeldItem.type == ModContent.ItemType<Overlord>() && drawInfo.shadow == 0)
-			{
-				DTUtilsCalamity.DrawOverlordChargeBar(1f, (Player.Center + new Vector2(0, -200)) - Main.screenPosition, (float)((float)HitCount / (float)HitThreshold2), 1f);
-			}
+            {
+                DTUtilsCalamity.DrawOverlordChargeBar(1f, (Player.Center + new Vector2(0, -200)) - Main.screenPosition, (float)((float)HitCount / (float)HitThreshold2), 1f);
+            }
         }
 
 
-		// Lets do all our logic for the custom resource here, such as limiting it, increasing it and so on.
-		private void UpdateResource() {
-			// Limit exampleResourceCurrent from going over the limit imposed by exampleResourceMax.
-			//Timer = Utils.Clamp(Timer, 0, ImmunityThreshold2);
-		}
+        // Lets do all our logic for the custom resource here, such as limiting it, increasing it and so on.
+        private void UpdateResource()
+        {
+            // Limit exampleResourceCurrent from going over the limit imposed by exampleResourceMax.
+            //Timer = Utils.Clamp(Timer, 0, ImmunityThreshold2);
+        }
 
-		private void CapResourceGodMode() {
-			if (Main.myPlayer == Player.whoAmI && Player.creativeGodMode) {
-				Decay = HitThreshold2;
-			}
-		}
-        
-	}
+        private void CapResourceGodMode()
+        {
+            if (Main.myPlayer == Player.whoAmI && Player.creativeGodMode)
+            {
+                Decay = HitThreshold2;
+            }
+        }
+
+    }
 }

@@ -1,5 +1,5 @@
 displayName = [c/bfbef1:Talid Mod:] [c/ff0000: Calamity DLC]
 author = HoleCat
-version = 1.421
-modReferences = CalamityMod, DestroyerTest, InnoVault
-dependencies = CalamityMod, DestroyerTest, InnoVault
+version = 1.422
+modReferences = CalamityMod, DestroyerTest
+dependencies = CalamityMod, DestroyerTest

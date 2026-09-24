@@ -1,21 +1,16 @@
-using System;
 using Microsoft.Xna.Framework;
-using Terraria;
-using Terraria.ModLoader;
-using Terraria.UI.Chat;
-using ReLogic.Graphics;
-using Terraria.GameContent;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FranciumCalamityWeapons.Common.Rarities
 {
-	public class NewCosmicRarity : ModRarity
+    public class NewCosmicRarity : ModRarity
     {
         public override Color RarityColor => new Color(0, 0, 0); // Change color as needed
 
         public override int GetPrefixedRarity(int offset, float valueMult)
         {
-            if (offset > 0) 
+            if (offset > 0)
             {
                 return ItemRarityID.Expert; // Upgrade to next rarity if necessary
             }
@@ -23,5 +18,5 @@ namespace FranciumCalamityWeapons.Common.Rarities
             return Type; // No lower tier, so return itself
         }
     }
-	
+
 }

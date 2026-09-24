@@ -22,9 +22,6 @@
 		<Reference Include="CalamityMod">
 			<HintPath>lib\CalamityMod.dll</HintPath>
 		</Reference>
-		<Reference Include="InnoVault">
-			<HintPath>lib\InnoVault.dll</HintPath>
-		</Reference>
 		<Reference Include="BreadLibrary">
 			<HintPath>lib\BreadLibrary.dll</HintPath>
 		</Reference>

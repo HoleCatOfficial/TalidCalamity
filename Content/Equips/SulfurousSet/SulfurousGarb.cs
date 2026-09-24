@@ -1,6 +1,4 @@
 using CalamityMod.Buffs.StatDebuffs;
-using DestroyerTest.Content.Resources.Cloths;
-using DestroyerTest.Rarity;
 using DestroyerTest.Rarity.Scepter;
 using Terraria;
 using Terraria.ID;
@@ -42,9 +40,9 @@ namespace FranciumCalamityWeapons.Content.Equips.SulfurousSet
 
         public override void UpdateEquip(Player player)
         {
-            
+
         }
-	}
+    }
 
     public class SulfurousGarbThorns : ModPlayer
     {

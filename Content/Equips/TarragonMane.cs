@@ -1,61 +1,45 @@
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Resources.Cloths;
-using DestroyerTest.Content.SummonItems;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Rarity;
+using CalamityMod.Buffs.StatDebuffs;
+using CalamityMod.Items.Armor.Tarragon;
+using CalamityMod.Items.Materials;
+using DestroyerTest;
+using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.DataStructures;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using System;
-using InnoVault.PRT;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles;
-using Terraria.Audio;
-using CalamityMod.Items.Armor.Tarragon;
-using CalamityMod.Items.Materials;
-using CalamityMod.Buffs.StatDebuffs;
-using CalamityMod.Dusts;
-using OpusLib;
-using DestroyerTest;
-using Microsoft.Build.Evaluation;
 
 namespace FranciumCalamityWeapons.Content.Equips
 {
 
-	[AutoloadEquip(EquipType.Head)]
-	public class TarragonMane : ModItem
-	{
+    [AutoloadEquip(EquipType.Head)]
+    public class TarragonMane : ModItem
+    {
 
-		public override void SetStaticDefaults()
-		{
-			// If your head equipment should draw hair while drawn, use one of the following:
-			// ArmorIDs.Head.Sets.DrawHead[Item.headSlot] = false; // Don't draw the head at all. Used by Space Creature Mask
-			ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true; // Draw hair as if a hat was covering the top. Used by Wizards Hat
-            //ArmorIDs.Head.Sets.DrawFullHair[Item.headSlot] = true; // Draw all hair as normal. Used by Mime Mask, Sunglasses
-            // ArmorIDs.Head.Sets.DrawsBackHairWithoutHeadgear[Item.headSlot] = true;
+        public override void SetStaticDefaults()
+        {
+            // If your head equipment should draw hair while drawn, use one of the following:
+            // ArmorIDs.Head.Sets.DrawHead[Item.headSlot] = false; // Don't draw the head at all. Used by Space Creature Mask
+            ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true; // Draw hair as if a hat was covering the top. Used by Wizards Hat
+                                                                  //ArmorIDs.Head.Sets.DrawFullHair[Item.headSlot] = true; // Draw all hair as normal. Used by Mime Mask, Sunglasses
+                                                                  // ArmorIDs.Head.Sets.DrawsBackHairWithoutHeadgear[Item.headSlot] = true;
 
-		}
+        }
 
-		public override void SetDefaults()
-		{
-			Item.width = 30; // Width of the item
-			Item.height = 26; // Height of the item
-			Item.value = Item.sellPrice(gold: 1); // How many coins the item is worth
-			Item.rare = ItemRarityID.Green; // The rarity of the item
-			Item.defense = 30; // The amount of defense the item will give when equipped
-		}
+        public override void SetDefaults()
+        {
+            Item.width = 30; // Width of the item
+            Item.height = 26; // Height of the item
+            Item.value = Item.sellPrice(gold: 1); // How many coins the item is worth
+            Item.rare = ItemRarityID.Green; // The rarity of the item
+            Item.defense = 30; // The amount of defense the item will give when equipped
+        }
 
-		public override bool IsArmorSet(Item head, Item body, Item legs)
-		{
-			return body.type == ModContent.ItemType<TarragonBreastplate>() && legs.type == ModContent.ItemType<TarragonLeggings>();
-		}
+        public override bool IsArmorSet(Item head, Item body, Item legs)
+        {
+            return body.type == ModContent.ItemType<TarragonBreastplate>() && legs.type == ModContent.ItemType<TarragonLeggings>();
+        }
 
         public override void UpdateArmorSet(Player player)
         {
@@ -66,21 +50,21 @@ namespace FranciumCalamityWeapons.Content.Equips
             }
         }
 
-		public override void ArmorSetShadows(Player player)
+        public override void ArmorSetShadows(Player player)
         {
             player.armorEffectDrawShadowSubtle = true;
             player.armorEffectDrawOutlines = true;
         }
 
-		public override void AddRecipes()
-		{
+        public override void AddRecipes()
+        {
             CreateRecipe()
-				.AddIngredient<UelibloomBar>(7)
+                .AddIngredient<UelibloomBar>(7)
                 .AddIngredient<DivineGeode>(6)
-				.AddTile(TileID.LunarCraftingStation)
-				.Register();
-		}
-	}
+                .AddTile(TileID.LunarCraftingStation)
+                .Register();
+        }
+    }
 
     public class TarragonManePlayer : ModPlayer
     {
@@ -104,7 +88,7 @@ namespace FranciumCalamityWeapons.Content.Equips
 
                 if (DestroyerTestMod.ArmorSetBonusHotKey.JustPressed)
                 {
-                    foreach(Projectile bomb in Main.projectile)
+                    foreach (Projectile bomb in Main.projectile)
                     {
                         if (bomb.active && bomb.owner == Player.whoAmI && bomb.type == ModContent.ProjectileType<TarragonManeBomb>())
                         {
@@ -166,7 +150,7 @@ namespace FranciumCalamityWeapons.Content.Equips
             bool Dormant = Projectile.ai[0] == 0;
 
             Projectile.velocity *= 0.94f;
-            
+
             if (Dormant)
             {
                 DormantAI();
@@ -181,7 +165,7 @@ namespace FranciumCalamityWeapons.Content.Equips
         private void DormantAI()
         {
             Projectile.timeLeft = 5;
-            if(Main.rand.NextBool(6))
+            if (Main.rand.NextBool(6))
             {
                 Dust dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.RichMahogany, Main.rand.NextFloat(-1, 1), Main.rand.NextFloat(-1, 1), 70, default, 1f);
                 dust.noGravity = true;
@@ -205,21 +189,25 @@ namespace FranciumCalamityWeapons.Content.Equips
                 }
 
                 // Spawn a bunch of smoke dusts.
-                for (int i = 0; i < 30; i++) {
+                for (int i = 0; i < 30; i++)
+                {
                     Dust smokeDust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 1.5f);
                     smokeDust.velocity *= 1.4f;
                 }
 
                 // Spawn a bunch of fire dusts.
-                for (int j = 0; j < 20; j++) {
+                for (int j = 0; j < 20; j++)
+                {
                     Dust fireDust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.FireworksRGB, 0f, 0f, 100, Color.Green, 1f);
                     fireDust.velocity *= 7f;
                 }
 
                 // Spawn a bunch of smoke gores.
-                for (int k = 0; k < 2; k++) {
+                for (int k = 0; k < 2; k++)
+                {
                     float speedMulti = 0.4f;
-                    if (k == 1) {
+                    if (k == 1)
+                    {
                         speedMulti = 0.8f;
                     }
 

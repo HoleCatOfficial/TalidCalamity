@@ -1,27 +1,18 @@
-using System;
+using CalamityMod.Items.Materials;
+using CalamityMod.Tiles.FurnitureNavystone.FurnitureAncientNavystone;
+using DestroyerTest.Content.Scepter;
+using DestroyerTest.Rarity.Scepter;
+using FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter;
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.DataStructures;
-using FranciumCalamityWeapons.Content.Scepter;
-using System.Collections.Generic;
-using FranciumCalamityWeapons.Content.Projectiles;
-using DestroyerTest.Common;
-using CalamityMod.Items.Materials;
-using CalamityMod.Items.Placeables;
-using CalamityMod.Tiles.Furniture.CraftingStations;
-using DestroyerTest.Content.Scepter;
-using CalamityMod.Projectiles.Enemy;
-using DestroyerTest.Rarity.Scepter;
-using CalamityMod.Tiles.FurnitureNavystone.FurnitureAncientNavystone;
 
 namespace FranciumCalamityWeapons.Content.Scepter
 {
 
-	public class VictideScepter : ScepterItem
-	{
+    public class VictideScepter : ScepterItem
+    {
         public override int Width => 54;
         public override int Height => 54;
 
@@ -48,26 +39,26 @@ namespace FranciumCalamityWeapons.Content.Scepter
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
             base.ModifyShootStats(player, ref position, ref velocity, ref type, ref damage, ref knockback);
-			int[] types = new int[3]
-			{
-				ModContent.ProjectileType<TealCoral>(),
-				ModContent.ProjectileType<PinkCoral>(),
-				ModContent.ProjectileType<PearlChunk>()
-			};
+            int[] types = new int[3]
+            {
+                ModContent.ProjectileType<TealCoral>(),
+                ModContent.ProjectileType<PinkCoral>(),
+                ModContent.ProjectileType<PearlChunk>()
+            };
 
-			if (player.altFunctionUse != 2)
-			{
-				type = types[Main.rand.Next(types.Length)];
-			}
-		}
+            if (player.altFunctionUse != 2)
+            {
+                type = types[Main.rand.Next(types.Length)];
+            }
+        }
 
-		public override void AddRecipes()
+        public override void AddRecipes()
         {
-			CreateRecipe()
-				.AddIngredient<SeaRemains>(4)
-				.AddIngredient(ItemID.GoldBar, 4)
-				.AddTile<EutrophicShelf>()
-				.Register();
+            CreateRecipe()
+                .AddIngredient<SeaRemains>(4)
+                .AddIngredient(ItemID.GoldBar, 4)
+                .AddTile<EutrophicShelf>()
+                .Register();
         }
     }
-} 
+}

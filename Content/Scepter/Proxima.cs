@@ -1,19 +1,15 @@
 ﻿using System;
+using CalamityMod.Items.Materials;
+using CalamityMod.Items.Placeables.Ores;
+using DestroyerTest.Common;
+using FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter;
 using Microsoft.Xna.Framework;
+using OpusLib;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.DataStructures;
-using FranciumCalamityWeapons.Content.Scepter;
-using System.Collections.Generic;
-using FranciumCalamityWeapons.Content.Projectiles;
-using DestroyerTest.Common;
-using CalamityMod.Items.Materials;
-using CalamityMod.Items.Placeables;
-using CalamityMod.Tiles.Furniture.CraftingStations;
-using CalamityMod.Items.Placeables.Ores;
-using OpusLib;
 
 namespace FranciumCalamityWeapons.Content.Scepter
 {

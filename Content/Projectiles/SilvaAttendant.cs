@@ -1,16 +1,11 @@
+using FranciumCalamityWeapons.Content.Buffs;
+using FranciumCalamityWeapons.Content.Equips;
+using Microsoft.Xna.Framework;
+using OpusLib;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
-using FranciumCalamityWeapons.Content.Buffs;
-using DestroyerTest;
-using FranciumCalamityWeapons.Content.Equips;
-using OpusLib;
-using CalamityMod.Projectiles.Healing;
-using CalamityMod.Projectiles.Melee;
-using InnoVault.PRT;
-using DestroyerTest.Content.Particles;
-using Terraria.Audio;
 
 namespace FranciumCalamityWeapons.Content.Projectiles
 {
@@ -29,16 +24,19 @@ namespace FranciumCalamityWeapons.Content.Projectiles
             Projectile.hostile = false;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 60;
-            Projectile.ignoreWater = true; 
+            Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
             Projectile.DamageType = DamageClass.Generic;
         }
 
-        private void AnimateProjectile() {
+        private void AnimateProjectile()
+        {
             // Loop through the frames, assuming each frame lasts 5 ticks
-            if (++Projectile.frameCounter >= 5) {
+            if (++Projectile.frameCounter >= 5)
+            {
                 Projectile.frameCounter = 0;
-                if (++Projectile.frame >= Main.projFrames[Projectile.type]) {
+                if (++Projectile.frame >= Main.projFrames[Projectile.type])
+                {
                     Projectile.frame = 0;
                 }
             }
@@ -79,7 +77,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles
                 Projectile.velocity = direction * 6f;
             }
 
-            
+
         }
     }
 }

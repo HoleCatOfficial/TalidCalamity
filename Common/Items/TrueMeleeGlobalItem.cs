@@ -1,14 +1,10 @@
-﻿using CalamityMod;
+﻿using System.Collections.Generic;
+using CalamityMod;
 using DestroyerTest.Content.MeleeWeapons;
 using DestroyerTest.Content.MeleeWeapons.Flails;
 using DestroyerTest.Content.MeleeWeapons.TwistedLineage;
 using DestroyerTest.Content.OrionCrossover;
 using DestroyerTest.Content.RiftArsenal;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -23,8 +19,6 @@ namespace FranciumCalamityWeapons.Common.Items
             ModContent.ItemType<Quixotism>(),
             ModContent.ItemType<Icemourne>(),
             ModContent.ItemType<DarkFireSword>(),
-            ModContent.ItemType<ScarletDragon>(),
-            ModContent.ItemType<FrigidHalberd>(),
             ModContent.ItemType<SpiritOfJustice>(),
             ModContent.ItemType<Memoriam>(),
             ModContent.ItemType<CoronaBreaker>(),

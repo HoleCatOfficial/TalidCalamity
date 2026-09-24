@@ -1,15 +1,5 @@
-﻿
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Projectiles.Weapon.Summon;
-using FranciumCalamityWeapons.Content.Projectiles.NightGazer;
-using Humanizer;
-using InnoVault.PRT;
-using Microsoft.Xna.Framework;
+﻿using FranciumCalamityWeapons.Content.Projectiles.NightGazer;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FranciumCalamityWeapons.Content.Buffs

@@ -1,13 +1,6 @@
 
 using CalamityMod.Buffs.DamageOverTime;
-using CalamityMod.Items.Weapons.Melee;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles;
 using DestroyerTest.Content.Projectiles.ParentClasses;
-using DestroyerTest.Content.Projectiles.player.Accessory;
-using Microsoft.Build.Evaluation;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -20,7 +13,7 @@ namespace FranciumCalamityWeapons.Common
         public override bool InstancePerEntity => true;
         public bool Riptide = false;
         public bool CrushDepth = false;
-       
+
         public bool Scepter = false;
 
         private void DustInEnchantVisuals(ThrownScepter t, int ID, int alpha, Color color, float scale, bool noGravity = true)
@@ -34,7 +27,7 @@ namespace FranciumCalamityWeapons.Common
             if (projectile.ModProjectile is ThrownScepter thrown)
             {
                 Scepter = true;
-                
+
 
                 if (Scepter)
                 {
@@ -46,8 +39,8 @@ namespace FranciumCalamityWeapons.Common
                     {
                         DustInEnchantVisuals(thrown, DustID.Water, 40, Color.DarkCyan, 1f, true);
                     }
-                   
-                    
+
+
 
                 }
             }

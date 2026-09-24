@@ -1,28 +1,15 @@
-﻿using BreadLibrary.Core.Verlet;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.Weapon.Summon;
-using DestroyerTest.Content.SummonItems;
+﻿using System;
 using FranciumCalamityWeapons.Content.Buffs;
-using InnoVault.GameContent;
-using InnoVault.PRT;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FranciumCalamityWeapons.Content.Projectiles.NightGazer
 {
@@ -288,7 +275,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.NightGazer
                     }
                 case Condition.TooCloseToPlayer:
                     {
-                       
+
                         Vector2 targ1 = player.Center + new Vector2(IdealDistanceFromPlayerExact, 0).RotatedBy(ToPlayer.GetLineRotation + MathHelper.Pi);
                         Vector2 toTarget = targ1 - Projectile.Center;
                         float dist = toTarget.Length();
@@ -330,9 +317,9 @@ namespace FranciumCalamityWeapons.Content.Projectiles.NightGazer
                 {
                     SoundEngine.PlaySound(SoundID.DD2_LightningBugDeath with { Pitch = -1, PitchVariance = 0.2f, MaxInstances = 0 }, Projectile.Center);
                     SoundEngine.PlaySound(SoundID.Item77, Projectile.Center);
-                    
+
                     //PRTLoader.NewParticle(PRTLoader.GetParticleID<SmallShine>(), Projectile.Center, Vel.RotatedByRandom(0.1f), Color.White, 0.25f);
-                    
+
                     Projectile.velocity += dir * -4f;
                     for (int i = 0; i < 3; i++)
                     {

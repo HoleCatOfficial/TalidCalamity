@@ -1,20 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using CalamityMod.NPCs.DevourerofGods;
+﻿using CalamityMod.NPCs.DevourerofGods;
 using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs.Imbues;
-using DestroyerTest.Content.Equips.ScepterAccessories;
 using DestroyerTest.Rarity.Scepter;
-using FranciumCalamityWeapons.Content.Melee;
 using FranciumCalamityWeapons.Content.Projectiles;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
-using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FranciumCalamityWeapons.Content.Equips
@@ -23,7 +13,7 @@ namespace FranciumCalamityWeapons.Content.Equips
     {
         public override void SetStaticDefaults()
         {
-           
+
         }
         public override void SetDefaults()
         {

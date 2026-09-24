@@ -3,12 +3,9 @@ using CalamityMod.Items.Placeables.FurnitureMonolith;
 using CalamityMod.Projectiles.Typeless;
 using DestroyerTest.Content.Scepter;
 using DestroyerTest.Rarity.Scepter;
-using FranciumCalamityWeapons.Content.Projectiles;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter;
+using Microsoft.Xna.Framework;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -38,17 +35,31 @@ namespace FranciumCalamityWeapons.Content.Scepter
             Rarity = ModContent.RarityType<WineRarity>();
 
             // Assign projectile types
-            ShootID = ModContent.ProjectileType<AstralStar>();
+            ShootID = ModContent.ProjectileType<AstralPing>();
             ThrowID = ModContent.ProjectileType<AstralScepterThrown>();
 
             // Refresh defaults after overriding values
             base.SetDefaults();
         }
 
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+        {
+            base.ModifyShootStats(player, ref position, ref velocity, ref type, ref damage, ref knockback);
+
+            if (player.altFunctionUse != 2)
+            {
+                position = Main.MouseWorld;
+                velocity *= 0.00001f;
+            }
+        }
+
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<AstralMonolith>(16)
+                .AddIngredient<CosmicPing>()
+                .AddIngredient(ItemID.MeteoriteBar, 4)
+                .AddIngredient<StarblightSoot>(10)
+                .AddIngredient(ItemID.FallenStar, 3)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

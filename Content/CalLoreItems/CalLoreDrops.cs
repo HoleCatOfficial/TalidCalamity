@@ -1,14 +1,6 @@
-﻿using CalamityMod;
-using CalamityMod.Items.LoreItems;
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Rarity;
-using Mono.Cecil.Mdb;
-using System.Collections.Generic;
+﻿using DestroyerTest.Content.Entities;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent.ItemDropRules;
-using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FranciumCalamityWeapons.Content.CalLoreItems
@@ -26,7 +18,7 @@ namespace FranciumCalamityWeapons.Content.CalLoreItems
 
             if (npc.type == ModContent.NPCType<WyvernCorpseHead>())
             {
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<NightmareRoseLore>(), 1, 1, 1));
+                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WyvernCorpseLore>(), 1, 1, 1));
             }
         }
     }

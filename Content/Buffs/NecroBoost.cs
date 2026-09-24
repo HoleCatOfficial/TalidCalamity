@@ -8,28 +8,28 @@ using Terraria.ModLoader;
 namespace FranciumCalamityWeapons.Content.Buffs
 {
 
-	public class NecroBoost : ModBuff
-	{
-		public override void SetStaticDefaults() 
+    public class NecroBoost : ModBuff
+    {
+        public override void SetStaticDefaults()
         {
-			Main.debuff[Type] = false; 
-			Main.pvpBuff[Type] = true;
-			Main.buffNoSave[Type] = true; 
-			BuffID.Sets.LongerExpertDebuff[Type] = true;
-		}
+            Main.debuff[Type] = false;
+            Main.pvpBuff[Type] = true;
+            Main.buffNoSave[Type] = true;
+            BuffID.Sets.LongerExpertDebuff[Type] = true;
+        }
 
-		public override void Update(Player player, ref int buffIndex)
+        public override void Update(Player player, ref int buffIndex)
         {
             if (player.TryGetModPlayer<NecroBoostPlayer>(out var Boost))
             {
                 Boost.Active = true;
             }
         }
-	}
+    }
 
-	public class NecroBoostPlayer : ModPlayer
-	{
-		public bool Active = false;
+    public class NecroBoostPlayer : ModPlayer
+    {
+        public bool Active = false;
         public override void ResetEffects()
         {
             Active = false;
@@ -55,5 +55,5 @@ namespace FranciumCalamityWeapons.Content.Buffs
         }
 
 
-	}
+    }
 }

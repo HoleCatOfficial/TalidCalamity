@@ -1,16 +1,6 @@
-
-
-using CalamityMod.Items.Materials;
-using FranciumCalamityWeapons.Common.Rarities;
-using FranciumCalamityWeapons.Content.Projectiles;
-using Microsoft.Xna.Framework;
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-
 namespace FranciumCalamityWeapons.Content.Melee
 {
-	/*
+    /*
 	public class LesserDefiler : ModItem
 	{
 		public override void SetDefaults() {

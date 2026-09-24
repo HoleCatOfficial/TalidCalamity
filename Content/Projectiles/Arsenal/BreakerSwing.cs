@@ -1,27 +1,13 @@
-﻿using CalamityMod.Buffs.DamageOverTime;
+﻿using System;
+using CalamityMod.Buffs.DamageOverTime;
 using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Particles.Orchestrated;
 using DestroyerTest.Content.Projectiles.ParentClasses;
-using DestroyerTest.Content.Projectiles.Weapon.Rogue;
 using FranciumCalamityWeapons.Content.Melee;
-using InnoVault.PRT;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using OpusLib;
-using OpusLib.Content.Helpers;
-using System;
-using System.Collections.Generic;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.GameContent.Drawing;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FranciumCalamityWeapons.Content.Projectiles.Arsenal
@@ -60,7 +46,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Arsenal
                     TeslaBurstOpacity -= 0.05f;
                 }
                 SweepColor = Tesla;
-                SparkEdge(Main.player[Projectile.owner], 1f, Tesla);
+                //SparkEdge(Main.player[Projectile.owner], 1f, Tesla);
             }
             else
             {
@@ -74,13 +60,14 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Arsenal
         public float TeslaBurstOpacity = 1f;
         public override void DrawOverBlade()
         {
-            Vector2 origin;
-            float rotationOffset;
-            SpriteEffects effects;
 
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Texture2D Tesla = ModContent.Request<Texture2D>($"{Texture}_Tesla").Value;
             Texture2D Tesla2 = ModContent.Request<Texture2D>($"{Texture}_Tesla2").Value;
+
+            Vector2 origin;
+            float rotationOffset;
+            SpriteEffects effects;
 
             //i swear to FUCKING GOD.
             //dont touch this shit.
@@ -98,7 +85,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Arsenal
                 {
                     origin = new Vector2(0, texture.Height);
                     effects = SpriteEffects.None;
-                    rotationOffset = MathHelper.ToRadians(50f);
+                    rotationOffset = MathHelper.ToRadians(45f);
                 }
             }
             else
@@ -107,7 +94,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Arsenal
                 {
                     origin = new Vector2(texture.Width, texture.Height);
                     effects = SpriteEffects.FlipHorizontally;
-                    rotationOffset = MathHelper.ToRadians(135);
+                    rotationOffset = MathHelper.ToRadians(135f);
                 }
                 else
                 {

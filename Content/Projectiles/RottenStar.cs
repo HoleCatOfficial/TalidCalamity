@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
 using CalamityMod.Buffs.DamageOverTime;
 using DestroyerTest.Common;
 using DestroyerTest.Common.Interfaces;
 using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Equips;
 using DestroyerTest.Content.Particles;
 using FranciumCalamityWeapons.Common;
 using Microsoft.Xna.Framework;

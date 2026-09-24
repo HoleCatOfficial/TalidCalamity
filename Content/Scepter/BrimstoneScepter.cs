@@ -1,25 +1,15 @@
-using System;
-using Microsoft.Xna.Framework;
+using CalamityMod.Items.Materials;
+using DestroyerTest.Content.Scepter;
+using DestroyerTest.Rarity.Scepter;
+using FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.DataStructures;
-using static Terraria.ModLoader.ModContent;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Common;
-using DestroyerTest.Rarity;
-using DestroyerTest.Rarity.Scepter;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
-using DestroyerTest.Content.Scepter;
-using CalamityMod.Projectiles.Melee;
-using CalamityMod.Items.Materials;
-using FranciumCalamityWeapons.Content.Projectiles; // Add this line if CT3_Swing is in the Projectiles namespace
 
 namespace FranciumCalamityWeapons.Content.Scepter
 {
-	public class BrimstoneScepter : ScepterItem
-	{
+    public class BrimstoneScepter : ScepterItem
+    {
         public override int Width => 58;
         public override int Height => 58;
 
@@ -51,12 +41,12 @@ namespace FranciumCalamityWeapons.Content.Scepter
 
         public override void AddRecipes()
         {
-			CreateRecipe()
-				.AddIngredient<UnholyCore>(6)
-				.AddTile(TileID.MythrilAnvil)
-				.Register();
+            CreateRecipe()
+                .AddIngredient<UnholyCore>(6)
+                .AddTile(TileID.MythrilAnvil)
+                .Register();
         }
     }
 
-    
-} 
+
+}

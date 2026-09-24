@@ -1,29 +1,9 @@
-using Terraria;
-using Terraria.ID;
-using System;
-using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
-using ReLogic.Graphics;
-using Terraria.GameContent;
-using Terraria.UI.Chat;
-using FranciumCalamityWeapons.Common.Rarities;
-using DestroyerTest.Content.RangedItems;
-using CalamityMod;
-using DestroyerTest.Content.Projectiles;
-using FranciumCalamityWeapons.Content.Projectiles;
-using Terraria.DataStructures;
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Content.RogueItems;
-using FranciumCalamityWeapons.Content.Projectiles.StealthStrike;
-using DestroyerTest.Content.RiftArsenal;
-using Terraria.Audio;
 using DestroyerTest.Content.Projectiles.Weapon.Rogue;
-using System.Collections.Generic;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
-using OpusLib;
-using Terraria.Localization;
-using DestroyerTest.Common;
+using FranciumCalamityWeapons.Content.Projectiles.Weapon;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ModLoader;
 
 namespace FranciumCalamityWeapons.Common.Items
 {
@@ -39,11 +19,11 @@ namespace FranciumCalamityWeapons.Common.Items
             if (!CalamityLoaded || !DestroyerTestLoaded)
                 return;
 
-     
+
         }
 
     }
-    
+
     public class RogueCompatibilityStealthPlayer : ModPlayer
     {
         public bool usedStealthStrike = false;
@@ -91,7 +71,7 @@ namespace FranciumCalamityWeapons.Common.Items
 
         public override void AI(Projectile projectile)
         {
-                
+
             if (projectile.type == ModContent.ProjectileType<TenebrousChakramThrown>() && IsStealth)
             {
                 TCScytheTimer++;
@@ -121,7 +101,7 @@ namespace FranciumCalamityWeapons.Common.Items
         {
 
 
-     
+
         }
 
         public void ManageHoming(Projectile projectile)
@@ -172,7 +152,7 @@ namespace FranciumCalamityWeapons.Common.Items
                 projectile.rotation = projectile.velocity.ToRotation();
             }
         }
-        
+
         // Finding the closest NPC to attack within maxDetectDistance range
         // If not found then returns null
         public NPC FindClosestNPC(float maxDetectDistance, Projectile projectile)
@@ -203,17 +183,18 @@ namespace FranciumCalamityWeapons.Common.Items
             return closestNPC;
         }
 
-			public bool IsValidTarget(NPC target) {
-				// This method checks that the NPC is:
-				// 1. active (alive)
-				// 2. chaseable (e.g. not a cultist archer)
-				// 3. max life bigger than 5 (e.g. not a critter)
-				// 4. can take damage (e.g. moonlord core after all it's parts are downed)
-				// 5. hostile (!friendly)
-				// 6. not immortal (e.g. not a target dummy)
-				// 7. doesn't have solid tiles blocking a line of sight between the projectile and NPC
-				return target.CanBeChasedBy();
-			}
+        public bool IsValidTarget(NPC target)
+        {
+            // This method checks that the NPC is:
+            // 1. active (alive)
+            // 2. chaseable (e.g. not a cultist archer)
+            // 3. max life bigger than 5 (e.g. not a critter)
+            // 4. can take damage (e.g. moonlord core after all it's parts are downed)
+            // 5. hostile (!friendly)
+            // 6. not immortal (e.g. not a target dummy)
+            // 7. doesn't have solid tiles blocking a line of sight between the projectile and NPC
+            return target.CanBeChasedBy();
+        }
     }
 
 }

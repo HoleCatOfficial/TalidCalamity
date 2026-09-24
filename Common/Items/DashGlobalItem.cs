@@ -1,9 +1,3 @@
-using CalamityMod;
-using CalamityMod.CalPlayer;
-using DestroyerTest.Content.Equips.PotionFlowers;
-using Terraria;
-using Terraria.ModLoader;
-
 namespace FranciumCalamityWeapons.Common.Items
 {
     /*

@@ -1,15 +1,9 @@
-using Microsoft.Xna.Framework;
+using CalamityMod.Items.Materials;
+using CalamityMod.Items.Placeables.Abyss;
+using FranciumCalamityWeapons.Content.Projectiles.Weapon.Magic.ThermalDysregulatorProjectiles;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.DataStructures;
-using DestroyerTest.Content.Projectiles; // Add this line if CT3_Swing is in the Projectiles namespace
-using DestroyerTest.Rarity;
-using FranciumCalamityWeapons.Content.Projectiles;
-using CalamityMod.Items.Materials;
-using CalamityMod.Items.Placeables;
-using CalamityMod.Items.Placeables.Abyss;
 
 namespace FranciumCalamityWeapons.Content.Ranged
 {
@@ -87,4 +81,4 @@ namespace FranciumCalamityWeapons.Content.Ranged
                 .Register();
         }
     }
-} 
+}

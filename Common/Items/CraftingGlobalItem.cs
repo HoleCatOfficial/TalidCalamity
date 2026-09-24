@@ -1,13 +1,8 @@
-using System;
-using System.Collections.Generic;
 using CalamityMod.Items.Accessories;
 using CalamityMod.Items.Materials;
-using CalamityMod.Items.Weapons.Melee;
 using DestroyerTest.Content.Equips;
 using DestroyerTest.Content.Tiles.Riftplate;
 using Terraria;
-using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 

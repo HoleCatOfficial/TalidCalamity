@@ -1,13 +1,7 @@
 using CalamityMod;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.RogueItems;
-using FranciumCalamityWeapons.Content.Particles;
-using InnoVault.PRT;
+
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
