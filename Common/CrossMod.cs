@@ -1,8 +1,8 @@
 using CalamityMod.Items.Potions;
-using DestroyerTest;
+using Talid;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Common
+namespace TalidCalamity.Common
 {
     public static class CrossMod
     {
@@ -29,8 +29,8 @@ namespace FranciumCalamityWeapons.Common
     {
         public override void PostSetupContent()
         {
-            ModContent.GetInstance<DestroyerTestMod>().Call("RegisterPotionFlowerPotion", "OmegaHealingPotion", ModContent.ItemType<OmegaHealingPotion>(), 300);
-            ModContent.GetInstance<DestroyerTestMod>().Call("RegisterPotionFlowerPotion", "SupremeHealingPotion", ModContent.ItemType<SupremeHealingPotion>(), 250);
+            ModContent.GetInstance<TalidMod>().Call("RegisterPotionFlowerPotion", "OmegaHealingPotion", ModContent.ItemType<OmegaHealingPotion>(), 300);
+            ModContent.GetInstance<TalidMod>().Call("RegisterPotionFlowerPotion", "SupremeHealingPotion", ModContent.ItemType<SupremeHealingPotion>(), 250);
         }
     }
 }

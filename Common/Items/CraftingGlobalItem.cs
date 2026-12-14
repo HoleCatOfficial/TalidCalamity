@@ -1,12 +1,12 @@
 using CalamityMod.Items.Accessories;
 using CalamityMod.Items.Materials;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Tiles.Riftplate;
+using Talid.Content.Equips;
+using Talid.Content.Tiles.Riftplate;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Common.Items
+namespace TalidCalamity.Common.Items
 {
     public class CraftingModification : ModSystem
     {

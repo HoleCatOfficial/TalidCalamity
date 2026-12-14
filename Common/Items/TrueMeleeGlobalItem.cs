@@ -1,14 +1,14 @@
 ﻿using System.Collections.Generic;
 using CalamityMod;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.MeleeWeapons.Flails;
-using DestroyerTest.Content.MeleeWeapons.TwistedLineage;
-using DestroyerTest.Content.OrionCrossover;
-using DestroyerTest.Content.RiftArsenal;
+using Talid.Content.MeleeWeapons;
+using Talid.Content.MeleeWeapons.Flails;
+using Talid.Content.MeleeWeapons.TwistedLineage;
+using Talid.Content.OrionCrossover;
+using Talid.Content.RiftArsenal;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Common.Items
+namespace TalidCalamity.Common.Items
 {
     public class TrueMeleeGlobalItem : GlobalItem
     {

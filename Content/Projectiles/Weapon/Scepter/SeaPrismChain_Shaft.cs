@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class SeaPrismChain_Shaft : ModProjectile
     {

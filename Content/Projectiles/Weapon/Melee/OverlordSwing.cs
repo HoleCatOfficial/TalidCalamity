@@ -1,10 +1,10 @@
 using BreadLibrary.Core.Graphics.Particles;
 using CalamityMod.Buffs.StatDebuffs;
 using CalamityMod.Projectiles.Typeless;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using FranciumCalamityWeapons.Common;
+using Talid.Common;
+using Talid.Content.Particles;
+using Talid.Content.Projectiles.ParentClasses;
+using TalidCalamity.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
@@ -13,7 +13,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee
+namespace TalidCalamity.Content.Projectiles.Weapon.Melee
 {
 
     public class OverlordSwing : BaseBroadswordProjectileFullSwing
@@ -89,7 +89,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee
         }
 
         float PitchAMT = -0.7f;
-        public override SoundStyle Swing => new SoundStyle("FranciumCalamityWeapons/Audio/OverlordSwing") with { PitchVariance = 0.6f };
+        public override SoundStyle Swing => new SoundStyle("TalidCalamity/Audio/OverlordSwing") with { PitchVariance = 0.6f };
 
         public override void HitNPCEffects(NPC npc, NPC.HitInfo hit, int damageDone)
         {
@@ -97,8 +97,8 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee
             Color Pink = new Color(217, 46, 223);
 
             SoundEngine.PlaySound(DTAssetLib.Impacts.MagicHit with { PitchVariance = 0.2f, Pitch = PitchAMT, Volume = 0.5f });
-            SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/CosmicStarSpawn") with { Pitch = PitchAMT, Volume = 1.5f });
-            SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/CalamityBell") with { Pitch = PitchAMT, Volume = 3.0f });
+            SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/CosmicStarSpawn") with { Pitch = PitchAMT, Volume = 1.5f });
+            SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/CalamityBell") with { Pitch = PitchAMT, Volume = 3.0f });
 
 
 
@@ -116,7 +116,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee
                 modPlayer.HitCount = 0;
                 modPlayer.DecayStartTimer = 0;
 
-                SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/DevourerDeathImpact") with { PitchVariance = 0.3f });
+                SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/DevourerDeathImpact") with { PitchVariance = 0.3f });
                 SoundEngine.PlaySound(DTAssetLib.ScholarShieldSounds.Break with { PitchVariance = 0.2f });
 
                 DTUtils.InfectedScepter_RingSpreadProjectileAlternating(ModContent.ProjectileType<CosmicStarPink>(), ModContent.ProjectileType<CosmicStarBlue>(), 16, npc.Center, 20, Projectile.damage / 8, 10, 10, RandomOffset: true);

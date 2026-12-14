@@ -1,13 +1,13 @@
 using CalamityMod.Buffs.StatDebuffs;
 using CalamityMod.Items.Armor.Victide;
 using CalamityMod.Items.Materials;
-using DestroyerTest.Common;
+using Talid.Common;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Equips
+namespace TalidCalamity.Content.Equips
 {
 
     [AutoloadEquip(EquipType.Head)]
@@ -45,7 +45,7 @@ namespace FranciumCalamityWeapons.Content.Equips
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = Language.GetTextValue("Mods.FranciumCalamityWeapons.Items.VictideHeaddress.SetBonus");
+            player.setBonus = Language.GetTextValue("Mods.TalidCalamity.Items.VictideHeaddress.SetBonus");
 
             if (player.TryGetModPlayer<VictideHeaddressPlayer>(out var Headdress))
             {

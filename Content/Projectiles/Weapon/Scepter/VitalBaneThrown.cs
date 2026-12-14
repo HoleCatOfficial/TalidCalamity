@@ -1,10 +1,10 @@
-using DestroyerTest.Content.Projectiles.ParentClasses;
+using Talid.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class VitalBaneThrown : ThrownScepter
     {
@@ -19,18 +19,15 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
         }
 
         public bool Flag1 = false;
-        public override void PostAI()
+
+        public override void OnReturn()
         {
-            base.PostAI();
-            if (returning)
-            {
-                if (!Flag1)
-                {
-                    Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<LifeEnergyCrystal>(), 100, 2, Projectile.owner);
-                    Flag1 = true;
-                }
-            }
+            base.OnReturn();
+            Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<LifeEnergyCrystal>(), 100, 2, Projectile.owner);
+
         }
+    
+        
     }
 }
 

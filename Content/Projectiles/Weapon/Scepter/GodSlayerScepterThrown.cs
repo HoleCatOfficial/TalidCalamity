@@ -1,8 +1,8 @@
 
 using BreadLibrary.Core.Graphics.Particles;
 using CalamityMod.Dusts;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
+using Talid.Common;
+using Talid.Content.Particles;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -10,7 +10,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class GodSlayerScepterThrown : ModProjectile
     {
@@ -43,7 +43,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
         }
 
 
-        SoundStyle Rot = new SoundStyle("DestroyerTest/Assets/Audio/SwordSounds/MagicSwing", 3) with { Volume = 0.75f, PitchVariance = 0.8f, MaxInstances = 0 };
+        SoundStyle Rot = new SoundStyle("Talid/Assets/Audio/SwordSounds/MagicSwing", 3) with { Volume = 0.75f, PitchVariance = 0.8f, MaxInstances = 0 };
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -92,9 +92,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
                     toMouse.Normalize();
                     toMouse *= 1f; // acceleration speed
 
-                    Projectile.velocity += toMouse;
-                    if (Projectile.velocity.Length() > 24f) // cap the speed
-                        Projectile.velocity = Vector2.Normalize(Projectile.velocity) * 24f;
+                    Projectile.SmoothMoveToPoint(Main.MouseWorld, 24f * player.ScepterClass().ThrowSpeedModifier, 150);
                 }
                 else
                 {
@@ -112,7 +110,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
             {
                 ArmCatchAnimate(player);
 
-                Projectile.SmoothMoveToPoint(player.MountedCenter, 12f * player.ScepterClass().ThrowSpeedModifier);
+                Projectile.SmoothMoveToPoint(player.MountedCenter, 24f * player.ScepterClass().ThrowSpeedModifier, 150);
 
                 if (Projectile.Distance(player.Center) < 8) // 8 pixels radius
                 {
@@ -146,7 +144,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
         }
 
 
-        SoundStyle Hit = new SoundStyle("FranciumCalamityWeapons/Audio/VoidScepterHit") with { Volume = 0.75f, PitchVariance = 0.8f };
+        SoundStyle Hit = new SoundStyle("TalidCalamity/Audio/VoidScepterHit") with { Volume = 0.75f, PitchVariance = 0.8f };
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {

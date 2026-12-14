@@ -1,4 +1,4 @@
-namespace FranciumCalamityWeapons.Common
+namespace TalidCalamity.Common
 {
     /*
     public class DjedRamDash : PlayerDashEffect

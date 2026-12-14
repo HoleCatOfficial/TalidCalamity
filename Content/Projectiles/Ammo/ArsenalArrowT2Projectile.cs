@@ -1,7 +1,7 @@
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using CalamityMod.Buffs.StatDebuffs;
-using DestroyerTest.Content.Particles;
+using Talid.Content.Particles;
 using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -11,7 +11,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Ammo
+namespace TalidCalamity.Content.Projectiles.Ammo
 {
     [AutoloadGlowmask()]
     public class ArsenalArrowT2Projectile : ModProjectile

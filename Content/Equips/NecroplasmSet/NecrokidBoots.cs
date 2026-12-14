@@ -1,13 +1,13 @@
 using CalamityMod.Items.Materials;
 using CalamityMod.Items.Placeables.Abyss;
 using CalamityMod.Items.Placeables.Ores;
-using DestroyerTest.Common;
-using DestroyerTest.Rarity.Scepter;
+using Talid.Common;
+using Talid.Rarity.Scepter;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Equips.NecroplasmSet
+namespace TalidCalamity.Content.Equips.NecroplasmSet
 {
     [AutoloadEquip(EquipType.Legs)]
     public class NecrokidBoots : ModItem

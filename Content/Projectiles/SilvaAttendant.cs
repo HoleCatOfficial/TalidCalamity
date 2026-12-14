@@ -1,5 +1,5 @@
-using FranciumCalamityWeapons.Content.Buffs;
-using FranciumCalamityWeapons.Content.Equips;
+using TalidCalamity.Content.Buffs;
+using TalidCalamity.Content.Equips;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -7,7 +7,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles
+namespace TalidCalamity.Content.Projectiles
 {
     public class SilvaAttendant : ModProjectile
     {

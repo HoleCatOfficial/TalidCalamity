@@ -1,0 +1,54 @@
+CosmicScabbardBuff: {
+	DisplayName: Cosmic Ensemble
+	Description: You're probably popular at soup kitchens in alternate dimensions.
+}
+
+DesertTwinBuff: {
+	DisplayName: Desert Twin Buff
+	Description: Mods.TalidCalamity.Buffs.DesertTwinBuff.Description
+}
+
+Supression: {
+	DisplayName: Supression
+	Description: Mods.TalidCalamity.Buffs.Supression.Description
+}
+
+FracturedPhantomBuff: {
+	DisplayName: Fractured Phantom Buff
+	Description: Mods.TalidCalamity.Buffs.FracturedPhantomBuff.Description
+}
+
+SandBlindness: {
+	DisplayName: Sand Blindness
+	Description: Sulprous Sand irritates your eyes! You can't see!
+}
+
+UltraRegen: {
+	Description: Nature nurses your wounds!
+	DisplayName: Life Energy Blessing
+}
+
+SilvaAttendantBuff: {
+	DisplayName: Silva Attendant Buff
+	Description: It works tirelessly to make sure your needs are met.
+}
+
+ArsenalArrowShock: {
+	DisplayName: Frying
+	Description: The Current is cooking you alive!
+}
+
+SulfurEmpowerment: {
+	DisplayName: Sulfur Empowerment
+	Description: Mods.TalidCalamity.Buffs.SulfurEmpowerment.Description
+}
+
+NecroBoost: {
+	DisplayName: Necroplasmic Frenzy
+	Description: You are furious!
+}
+
+NightGazerBuff: {
+	DisplayName: Night Gazer Buff
+	Description: Mods.TalidCalamity.Buffs.NightGazerBuff.Description
+}

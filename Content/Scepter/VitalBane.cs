@@ -1,13 +1,13 @@
 using CalamityMod.Items.Materials;
-using DestroyerTest.Content.Scepter;
-using DestroyerTest.Rarity.Scepter;
-using FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter;
+using Talid.Content.Scepter;
+using Talid.Rarity.Scepter;
+using TalidCalamity.Content.Projectiles.Weapon.Scepter;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Scepter
+namespace TalidCalamity.Content.Scepter
 {
     public class VitalBane : ScepterItem
     {
@@ -25,7 +25,7 @@ namespace FranciumCalamityWeapons.Content.Scepter
             base.SetDefaults();
 
             // Override stats unique to this scepter
-            ShootDMG = 310;
+            ShootDMG = 445;
             ShootCrit = 4;
             ThrowCrit = 14;
             KB = 6;
@@ -37,8 +37,8 @@ namespace FranciumCalamityWeapons.Content.Scepter
             ThrowID = ModContent.ProjectileType<VitalBaneThrown>();
 
             // Optional: change sounds
-            ShootSound = new SoundStyle("FranciumCalamityWeapons/Audio/BrimstoneBigShoot") with { MaxInstances = 0, PitchVariance = 0.5f };
-            ThrowSound = new SoundStyle("FranciumCalamityWeapons/Audio/MagicSwing", 3) with { MaxInstances = 0, PitchVariance = 0.5f };
+            ShootSound = new SoundStyle("TalidCalamity/Audio/BrimstoneBigShoot") with { MaxInstances = 0, PitchVariance = 0.5f };
+            ThrowSound = new SoundStyle("TalidCalamity/Audio/MagicSwing", 3) with { MaxInstances = 0, PitchVariance = 0.5f };
 
             // Refresh defaults after overriding values
             base.SetDefaults();

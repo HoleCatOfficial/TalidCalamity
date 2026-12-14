@@ -2,7 +2,7 @@ using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Common.Rarities
+namespace TalidCalamity.Common.Rarities
 {
     public class CoolArsenalRarity : ModRarity
     {

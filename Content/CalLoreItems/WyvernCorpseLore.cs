@@ -1,11 +1,11 @@
 using CalamityMod.Items.LoreItems;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Rarity;
+using Talid.Content.Tiles;
+using Talid.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.CalLoreItems
+namespace TalidCalamity.Content.CalLoreItems
 {
     public class WyvernCorpseLore : LoreItem
     {

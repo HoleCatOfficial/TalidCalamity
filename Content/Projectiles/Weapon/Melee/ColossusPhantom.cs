@@ -1,7 +1,7 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using CalamityMod.Buffs.StatDebuffs;
-using DestroyerTest.Content.Particles;
-using FranciumCalamityWeapons.Common;
+using Talid.Content.Particles;
+using TalidCalamity.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -10,7 +10,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee
+namespace TalidCalamity.Content.Projectiles.Weapon.Melee
 {
     public class ColossusPhantom : ModProjectile
     {

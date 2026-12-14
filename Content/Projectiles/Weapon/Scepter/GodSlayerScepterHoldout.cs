@@ -1,11 +1,11 @@
-using FranciumCalamityWeapons.Content.Scepter;
+using TalidCalamity.Content.Scepter;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class GodSlayerScepterHoldout : ModProjectile
     {
@@ -53,7 +53,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
         }
 
         bool flipRotation = false;
-        public SoundStyle Shoot = new SoundStyle("FranciumCalamityWeapons/Audio/CosmicStarSpawn") with { MaxInstances = 0, PitchVariance = 0.3f };
+        public SoundStyle Shoot = new SoundStyle("TalidCalamity/Audio/CosmicStarSpawn") with { MaxInstances = 0, PitchVariance = 0.3f };
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -62,7 +62,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
             if (player.HeldItem.type == ModContent.ItemType<GodSlayerScepter>() && player.channel)
             {
                 // Lock the projectile's position relative to the player
-                float holdDistance = 100f;
+                float holdDistance = 40f;
                 Vector2 mountedCenter = player.MountedCenter;
                 Vector2 toCursor = Main.MouseWorld - mountedCenter;
                 toCursor.Normalize();
@@ -101,11 +101,11 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
 
                 Vector2 shotPos = mountedCenter + toCursor * 120;
                 Projectile.ai[0]++;
-                if (Projectile.ai[0] % 10 == 0)
+                if (Projectile.ai[0] % 5 == 0)
                 {
                     SoundEngine.PlaySound(Shoot, Projectile.Center);
                     int PinkOrBlue = Main.rand.NextBool(2) ? ModContent.ProjectileType<CosmicStarPink>() : ModContent.ProjectileType<CosmicStarBlue>();
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), shotPos, toCursor, PinkOrBlue, Projectile.damage, 10, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), shotPos, toCursor.RotatedByRandom(0.3f) * Main.rand.NextFloat(5f, 15f), PinkOrBlue, Projectile.damage, 10, Projectile.owner);
                 }
             }
             else

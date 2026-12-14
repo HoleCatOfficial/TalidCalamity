@@ -1,7 +1,7 @@
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
+using Talid.Common;
+using Talid.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -10,7 +10,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class LifeBolt : ModProjectile
     {
@@ -31,6 +31,8 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 240;
             Projectile.tileCollide = false;
+            Projectile.ArmorPenetration = 120;
+            Projectile.penetrate = 5;
         }
 
         public Color LifeGreen = new Color(159, 202, 172);

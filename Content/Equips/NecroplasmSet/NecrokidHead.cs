@@ -2,11 +2,11 @@ using BreadLibrary.Core.Graphics.Particles;
 using CalamityMod;
 using CalamityMod.Items.Accessories;
 using CalamityMod.Items.Materials;
-using DestroyerTest;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Rarity.Scepter;
-using FranciumCalamityWeapons.Content.Buffs;
+using Talid;
+using Talid.Common;
+using Talid.Content.Particles;
+using Talid.Rarity.Scepter;
+using TalidCalamity.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -18,7 +18,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Equips.NecroplasmSet
+namespace TalidCalamity.Content.Equips.NecroplasmSet
 {
 
     [AutoloadEquip(EquipType.Head)]
@@ -51,7 +51,7 @@ namespace FranciumCalamityWeapons.Content.Equips.NecroplasmSet
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = Language.GetTextValue("Mods.FranciumCalamityWeapons.Items.NecrokidHead.SetBonus");
+            player.setBonus = Language.GetTextValue("Mods.TalidCalamity.Items.NecrokidHead.SetBonus");
             player.ScepterClass().ThrowSpeedModifier += 4f;
             player.Calamity().dodgeScarf = true;
             if (player.TryGetModPlayer<NecrokidPlayer>(out var Necro))
@@ -109,7 +109,7 @@ namespace FranciumCalamityWeapons.Content.Equips.NecroplasmSet
                 {
                     if (!Sound1)
                     {
-                        SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/NecrokidCharge") with { PitchVariance = 0.5f }, Player.Center);
+                        SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/NecrokidCharge") with { PitchVariance = 0.5f }, Player.Center);
                         Opus.RingSpreadDust(DustID.FireworksRGB, 12, Player.Center, 20, 0, new Color(254, 80, 128), 1f, 3, offset: Main.rand.NextFloat(MathHelper.TwoPi));
                         Sound1 = true;
                     }
@@ -134,12 +134,12 @@ namespace FranciumCalamityWeapons.Content.Equips.NecroplasmSet
 
                 if (Cooldown == 1)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/NecrokidCooldown") with { PitchVariance = 0.5f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/NecrokidCooldown") with { PitchVariance = 0.5f }, Player.Center);
                 }
 
-                if (DestroyerTestMod.ArmorSetBonusHotKey.JustPressed && Cooldown <= 0 && CurrentCharge >= MaxCharge)
+                if (TalidMod.ArmorSetBonusHotKey.JustPressed && Cooldown <= 0 && CurrentCharge >= MaxCharge)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/NecroBoom") with { PitchVariance = 0.5f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/NecroBoom") with { PitchVariance = 0.5f }, Player.Center);
                     Burst();
                     Player.AddBuff(ModContent.BuffType<NecroBoost>(), 600);
                     CurrentCharge = 0;

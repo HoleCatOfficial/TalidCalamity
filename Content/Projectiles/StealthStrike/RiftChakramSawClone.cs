@@ -1,5 +1,5 @@
 using CalamityMod;
-using DestroyerTest.Common;
+using Talid.Common;
 
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -7,13 +7,13 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.StealthStrike
+namespace TalidCalamity.Content.Projectiles.StealthStrike
 {
     // This Example show how to implement simple homing projectile
     // Can be tested with ExampleCustomAmmoGun
     public class RiftChakramSawClone : ModProjectile
     {
-        SoundStyle EnemySlice = new SoundStyle($"DestroyerTest/Assets/Audio/TenebrousKatana/GoreSlice", 2) with
+        SoundStyle EnemySlice = new SoundStyle($"Talid/Assets/Audio/TenebrousKatana/GoreSlice", 2) with
         {
             Volume = 1.0f,
             Pitch = 0.0f,

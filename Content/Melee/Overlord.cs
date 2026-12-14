@@ -1,14 +1,15 @@
 
 using CalamityMod;
 using CalamityMod.NPCs.DevourerofGods;
-using FranciumCalamityWeapons.Common.Rarities;
-using FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee;
+using CalamityMod.Rarities;
+using TalidCalamity.Common.Rarities;
+using TalidCalamity.Content.Projectiles.Weapon.Melee;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Melee
+namespace TalidCalamity.Content.Melee
 {
     public class Overlord : ModItem
     {
@@ -17,7 +18,7 @@ namespace FranciumCalamityWeapons.Content.Melee
             Item.width = 174;
             Item.height = 174;
             Item.value = Item.sellPrice(gold: 25, silver: 60);
-            Item.rare = ModContent.RarityType<NewCosmicRarity>();
+            Item.rare = ModContent.RarityType<CosmicPurple>();
             Item.useTime = 40;
             Item.useAnimation = 40;
             Item.useStyle = ItemUseStyleID.Shoot;

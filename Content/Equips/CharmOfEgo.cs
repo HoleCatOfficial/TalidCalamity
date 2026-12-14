@@ -1,13 +1,13 @@
 ﻿using CalamityMod.NPCs.DevourerofGods;
-using DestroyerTest.Common;
-using DestroyerTest.Rarity.Scepter;
-using FranciumCalamityWeapons.Content.Projectiles;
+using Talid.Common;
+using Talid.Rarity.Scepter;
+using TalidCalamity.Content.Projectiles;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Equips
+namespace TalidCalamity.Content.Equips
 {
     public class CharmOfEgo : ModItem
     {

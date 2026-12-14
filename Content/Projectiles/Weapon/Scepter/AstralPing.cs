@@ -11,8 +11,8 @@ using CalamityMod.Dusts;
 using CalamityMod.NPCs.Astral;
 using CalamityMod.Projectiles.Magic;
 using CalamityMod.Projectiles.Ranged;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
+using Talid.Common;
+using Talid.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -22,7 +22,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class AstralPing : ModProjectile
     {
@@ -46,7 +46,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
             Color c = blue ? new Color(237, 93, 83) : new Color(64, 185, 193);
             if (DidTheThing == false)
             {
-                SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/AstralPing") { MaxInstances = 0, PitchVariance = 0.3f });
+                SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/AstralPing") { MaxInstances = 0, PitchVariance = 0.3f });
                 SoundEngine.PlaySound(new SoundStyle("CalamityMod/Sounds/Item/AstralSlash", 3) { MaxInstances = 0, Volume = 0.2f });
 
 

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12430.235 oobstable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TalidCalamity", "TalidCalamity.csproj", "{14321B2D-DD80-D56A-7047-4E15C122D929}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{14321B2D-DD80-D56A-7047-4E15C122D929}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{14321B2D-DD80-D56A-7047-4E15C122D929}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{14321B2D-DD80-D56A-7047-4E15C122D929}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{14321B2D-DD80-D56A-7047-4E15C122D929}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6FD9CABB-D821-4569-9BB2-1EEABC3BA4A7}
+	EndGlobalSection
+EndGlobal

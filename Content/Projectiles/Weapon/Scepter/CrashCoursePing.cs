@@ -5,8 +5,8 @@ using System.Text;
 using System.Threading.Tasks;
 using BreadLibrary.Core.Graphics.Particles;
 using CalamityMod.Buffs.DamageOverTime;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
+using Talid.Common;
+using Talid.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -16,7 +16,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class CrashCoursePing : ModProjectile
     {
@@ -64,7 +64,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
 
             if (DidTheThing == false)
             {
-                SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/AstralPing") { MaxInstances = 0, PitchVariance = 0.3f });
+                SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/AstralPing") { MaxInstances = 0, PitchVariance = 0.3f });
                 SoundEngine.PlaySound(new SoundStyle("CalamityMod/Sounds/Item/AstralSlash", 3) { MaxInstances = 0, Volume = 0.2f });
 
                 

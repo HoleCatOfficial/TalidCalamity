@@ -1,8 +1,8 @@
 using CalamityMod.Buffs.StatDebuffs;
 using CalamityMod.Items.Armor.Tarragon;
 using CalamityMod.Items.Materials;
-using DestroyerTest;
-using DestroyerTest.Common;
+using Talid;
+using Talid.Common;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -10,7 +10,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Equips
+namespace TalidCalamity.Content.Equips
 {
 
     [AutoloadEquip(EquipType.Head)]
@@ -36,6 +36,12 @@ namespace FranciumCalamityWeapons.Content.Equips
             Item.defense = 30; // The amount of defense the item will give when equipped
         }
 
+        public override void UpdateEquip(Player player)
+        {
+            player.ScepterClass().ThrowSpeedModifier += 0.6f;
+            player.ScepterClass().Range += 120;
+        }
+
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {
             return body.type == ModContent.ItemType<TarragonBreastplate>() && legs.type == ModContent.ItemType<TarragonLeggings>();
@@ -43,7 +49,9 @@ namespace FranciumCalamityWeapons.Content.Equips
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = Language.GetTextValue("Mods.FranciumCalamityWeapons.Items.TarragonMane.SetBonus");
+            player.setBonus = Language.GetTextValue("Mods.TalidCalamity.Items.TarragonMane.SetBonus");
+            player.GetDamage<ScepterClass>() += 0.21f;
+            player.GetCritChance<ScepterClass>() += 7;
             if (player.TryGetModPlayer<TarragonManePlayer>(out var Mane))
             {
                 Mane.Active = true;
@@ -86,7 +94,7 @@ namespace FranciumCalamityWeapons.Content.Equips
                     }
                 }
 
-                if (DestroyerTestMod.ArmorSetBonusHotKey.JustPressed)
+                if (TalidMod.ArmorSetBonusHotKey.JustPressed)
                 {
                     foreach (Projectile bomb in Main.projectile)
                     {
@@ -132,8 +140,8 @@ namespace FranciumCalamityWeapons.Content.Equips
         }
         public override void SetDefaults()
         {
-            Projectile.width = 16;
-            Projectile.height = 16;
+            Projectile.width = 200;
+            Projectile.height = 200;
             Projectile.friendly = true;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 60;
@@ -182,7 +190,7 @@ namespace FranciumCalamityWeapons.Content.Equips
 
                 foreach (NPC tg in Main.npc)
                 {
-                    if (tg.Distance(Projectile.Center) < 50)
+                    if (tg.Distance(Projectile.Center) < 200)
                     {
                         tg.AddBuff(ModContent.BuffType<ArmorCrunch>(), 600);
                     }

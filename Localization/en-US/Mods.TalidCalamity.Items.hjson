@@ -1,0 +1,496 @@
+CosmicSaber: {
+	DisplayName: Cosmic Saber
+	Tooltip: ""
+}
+
+GreaterDefiler: {
+	DisplayName: Greater Defiler
+	Tooltip: Releases a nether spine that hooks into enemies and drags them towards you. Dragging them back hard enough into you will create a small explosion.
+}
+
+LesserDefiler: {
+	DisplayName: Lesser Defiler
+	Tooltip: Releases a nether spine that hooks into enemies and drags them towards you.
+}
+
+NebulousShock: {
+	DisplayName: Nebulous Shock
+	Tooltip: ""
+}
+
+WhiteDwarf: {
+	DisplayName: White Dwarf
+	Tooltip: ""
+}
+
+CosmicScabbard: {
+	DisplayName: Cosmic Scabbard
+	Tooltip: Unleashes an ensemble of cosmic fury. (DEV NOTE: This item and its minions are being overhauled completely with newer AI and better sprites.)
+}
+
+FalseVacuum: {
+	Tooltip: An ingot of unstable energies. Supposedly it can collapse into nothingness at any moment.
+	DisplayName: False Vacuum
+}
+
+Deuxième: {
+	DisplayName: Deuxième
+	Tooltip:
+		'''
+		True Melee hits inflict Shred and create two homing stars.
+		Critical hits create Colossus Phantoms that stab enemies twice.
+		'''
+}
+
+VoidBlood: {
+	DisplayName: Void Blood
+	Tooltip: ""
+}
+
+EquinoxIngot: {
+	Tooltip: ""
+	DisplayName: Equinox Ingot
+}
+
+HeroSword: {
+	Tooltip: ""
+	DisplayName: Hero Sword
+}
+
+VictideScepter: {
+	Tooltip: Shoots out dried coral chunks.
+	DisplayName: Victide Scepter
+}
+
+IlmerianScepter: {
+	DisplayName: Ilmerian Scepter
+	Tooltip:
+		'''
+		A glimmering scepter fit for an aquatic noble.
+		This scepter shoots a chain of Sea Prisms out linearly that electrify enemies on contact.
+		'''
+}
+
+Overlord: {
+	Tooltip:
+		'''
+		As powerful as the serpent is, it could not stop dreaming.
+		Even in its final moments before being humbly executed at your hand, it was thinking about crowning itself the Supreme Ruler of the Cosmos some day soon.
+		The past accomplices of the Serpent; the Engineer and the Tyrant, never truly understood that the serpent was not a blind chaser.
+		One cannot sit on a throne of nothingness and be a ruler. They must have subjects and property to impose their will upon.
+		The Devourer was notably close to having become the ruler of the distortion, and who knows what could have been should they have overthrown the deity of the distortion.
+		This sword, forged of fine cosmilite at a blacksmith located an unknown distance from here and from now, was to be wielded by the devourer's finest subjects. Those whom played the middle men for their operations.
+		Even holding this sword makes you feel atop the world. You feel almost compelled to fulfill the dream you cut so short.
+		Nothing stops you from doing so.
+		~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+		Swings in a circle around the player.
+		True melee hits spawn 4 homing cosmic stars.
+		Critical hits from the blade inflict Whispering Death.
+		Consecutive Hits from the blade charge a bar that decays after two seconds. At full charge, your next strike will create an explosion that deals double damage.
+		'''
+	DisplayName: Overlord
+}
+
+DustBowlDicers: {
+	DisplayName: Dust Bowl Dicers
+	Tooltip: ""
+}
+
+Overlord_Legacy: {
+	DisplayName: Overlord (Legacy Version)
+	Tooltip: ""
+}
+
+StolenDawn: {
+	DisplayName: Stolen Dawn
+	Tooltip: ""
+}
+
+HeatDeath: {
+	DisplayName: Antimatter
+	Tooltip:
+		'''
+		By attempting to add a shadowspec bar to the false vacuum, you brough it past critial mass and collapsed it into negative space.
+		By all known science, this shouldn't even exist.
+		The negative space houses all the room needed for all of the horrid vice of Shadowspec to fester into seething rage.
+		'''
+}
+
+Conquistador: {
+	DisplayName: Conquistador
+	Tooltip:
+		'''
+		Light Bends around this weapon...
+
+		'''
+}
+
+IsolationArrow: {
+	DisplayName: Isolation Arrow
+	Tooltip: The arrow is freezing. Light bends around its form.
+}
+
+Equivocator: {
+	DisplayName: Equivocator
+	Tooltip:
+		'''
+		Light Bends around this weapon...
+		When the spear reaches its apex, it will spawn a damaging aura that travels in the direction of fire.
+		'''
+}
+
+Lore: {
+	NightmareRoseLore: {
+		DisplayName: Nightmare Rose
+		Lore:
+			'''
+			The Fallen Fighter... Renowned all around multiple worlds for his mission to upend tyranny.
+			I don't have much to say about him, on account of never coming face to face with him or the revolutions he's sparked. His crusade and mine run almost parallel.
+			An awful shame that wretch Hekate decided to murder him...
+			'''
+		Tooltip: ""
+	}
+
+	WyvernCorpseLore: {
+		DisplayName: The Great Wyvern
+		Lore:
+			'''
+			Due to their benevolence, it has always been, and continues to be percieved as, the ultimate crime to slight The Great Wyvern.
+			To brutalize the pinnacle of innocence and generosity and good will is a sin incomparable to any other, according to common belief.
+			Though, if I am to be entirely honest, I do not feel the same.
+			The Great Wyvern had been the subject of my adoration for many years on account of those same traits of generosity and good will.
+
+			That adoration ended the day I asked for their blessing and they turned me away.
+			They claimed I was "impure", and that I had dark desires that it could not sponsor.
+
+			I knew that day exactly who's side that worm was on.
+			I never needed a loyalist to the gods getting in my way anyway.
+			'''
+		Tooltip: ""
+	}
+}
+
+LuminousPartisan: {
+	DisplayName: Luminous Partisan
+	Tooltip: ""
+}
+
+IntestinalLacerator: {
+	Tooltip: ""
+	DisplayName: Intestinal Lacerator
+}
+
+GodTendril: {
+	Tooltip: ""
+	DisplayName: God Tendril
+}
+
+CosmicWrathEnchantment: {
+	DisplayName: Cosmic Wrath Enchantment
+	Tooltip:
+		'''
+		Damage increased by 12%
+		Boost scales with lower health
+		You will survive an attack that would have killed you and be restored to full health and inflicted with God Slayer Inferno
+		Cooldown lasts 1 minute
+		'''
+}
+
+ThermalDysregulator: {
+	DisplayName: Thermal Dysregulator
+	Tooltip:
+		'''
+		Fires a spread of magmatic lasers.
+
+		Hold Up Key to fire a spread of superheated water.
+		Hold Down Key to fire a Mine that Explodes after three seconds.
+		Hold your Smart Cursor Keybind to fire a spread of Pyre Flames.
+
+		Despite using mana, the water canister does need to be refilled after each Superheated water attack,
+		as such, at least two Bottled Waters are needed in the inventory to use the Superheated water attack.
+		'''
+}
+
+WaterCanister: {
+	Tooltip:
+		'''
+		A simple recepticle for storing about two bottles worth of water. It is warm to the touch.
+		It seems to be part of a greater whole...
+		'''
+	DisplayName: Water Canister
+}
+
+Supremacy: {
+	DisplayName: Supremacy
+	Tooltip:
+		'''
+		The dream, the memory, the vision. All of it is gone.
+		Whatever horrid purpose this blade was once destined for is long forgotten, and it has been altered beyond recognition.
+		When you hold it, you feel no inspiration to conquer or ascend. No yearning for power.
+		Only a desire to bask. Bask in the light of the heavens you could lay seige to if you so desired.
+		Bask in your own ego and pride. Bask in the gazes of all around you.
+		~~~~~~~~~~~~~~~~~~~~~
+		Swings in a circle around the player.
+		Hits summon a gilded Antimatter Wyrm to assist you.
+		Only one can be active at once, and the Wyrm cannot be guided by whips.
+		'''
+}
+
+ExarchicEnforcer: {
+	Tooltip: ""
+	DisplayName: Exarchic Enforcer
+}
+
+SulfurScepter: {
+	DisplayName: Sulfur Scepter
+	Tooltip: Shoots volleys of caustic blobs.
+}
+
+Weapons: {
+	Melee: {
+		ELResprite: {
+			DisplayName: You should not have this item.
+			Tooltip: ""
+		}
+	}
+}
+
+GodSlayerScepter: {
+	DisplayName: Warden
+	Tooltip:
+		'''
+		Shoots homing Cosmic Stars that accelerate towards their target.
+		Throwing the scepter will make it follow your cursor if you keep holding down.
+		When thrown, it will release a burst of Cosmic stars when hitting an enemy.
+		'''
+}
+
+TarragonMane: {
+	DisplayName: Tarragon Mane
+	Tooltip:
+		'''
+		Scepter Class range increased by 120.
+		Scepter Class Throw Speed multiplied by 104% after all other stats. 
+		'''
+	SetBonus:
+		'''
+		21% increased Scepter Class damage.
+		7% increased Scepter Class critical strike chance.
+		Thrown Scepters release stationary bombs that do not collide with npcs or tiles.
+		Pressing the armor set bonus key will detonate all active bombs at once.
+		NPCs in the blast radius will have their armor broken.
+		'''
+}
+
+VitalBane: {
+	Tooltip:
+		'''
+		Shoots a piercing bolt of life energy that ignores massive amounts of enemy defense.
+		When thrown, the Scepter will create a Savage Crsytal.
+		Shooting the crystal 5 times with any friendly projectile will break it, granting a massive life regeneration boost.
+		'''
+	DisplayName: Vital Bane
+}
+
+LunarVoltageScepter: {
+	DisplayName: Lunar Voltage Scepter
+	Tooltip:
+		'''
+		Shoots a bouncing arc of lunar electricity that bounces off of tiles up to 10 times and pierces infinitely.
+		When thrown, it will electrify nearby enemies and will shoot lunar flares at the closest enemy.
+		'''
+}
+
+SilvaCrown: {
+	DisplayName: Silva Crown
+	Tooltip: 10% increased Scepter Critical Strike Chance
+	SetBonus:
+		'''
+		Summons a Silva Attendant.
+		The attendant will shoot out three Silva Hearts to defend you when the armor set bonus key is pressed.
+		'''
+}
+
+ArsenalArrowT3: {
+	Tooltip: Explodes on death and releases homing sparks.
+	DisplayName: Arsenal Arrow
+}
+
+ArsenalArrowT2: {
+	Tooltip: Explodes on death.
+	DisplayName: Arsenal Arrow
+}
+
+ArsenalArrowT1: {
+	Tooltip: ""
+	DisplayName: Arsenal Arrow
+}
+
+AbyssalNeptuneBodyArmor: {
+	DisplayName: Abyssal Neptune Body Armor
+	Tooltip: ""
+}
+
+AbyssalNeptuneCuisses: {
+	DisplayName: Abyssal Neptune Cuisses
+	Tooltip: ""
+}
+
+AbyssalNeptuneMask: {
+	DisplayName: Abyssal Neptune Mask
+	Tooltip: ""
+}
+
+VictideHeaddress: {
+	Tooltip: ""
+	DisplayName: Victide Headdress
+}
+
+SulfurousCrown: {
+	DisplayName: Sulfurous Crown
+	Tooltip: ""
+	SetBonus:
+		'''
+		Pressing the armor set bonus key will grant 10 seconds of sulfur empowerment.
+		Sulfur empowerment increases scepter stats across the board.
+		'''
+}
+
+SulfurousGarb: {
+	DisplayName: Sulfurous Garb
+	Tooltip: ""
+}
+
+BrimstoneScepter: {
+	Tooltip: ""
+	DisplayName: Brimstone Scepter
+}
+
+NecrokidBoots: {
+	DisplayName: Necrokid Boots
+	Tooltip: ""
+}
+
+NecrokidHead: {
+	DisplayName: Necrokid Head
+	Tooltip: 24% increased Critical Strike Chance.
+	SetBonus:
+		'''
+		You gain a charge bar that you fill whenever dealing Scepter Class Damage.
+		When the bar is full, you can enter a Necroplasmic Fenzy, spawning homing necroplasmic trails as you move and getting a 20% decrease to Scepter use speed.
+
+		'''
+}
+
+NecrokidPlates: {
+	DisplayName: Necrokid Plates
+	Tooltip: ""
+}
+
+Breaker: {
+	DisplayName: P-TSL Breaker
+	Tooltip:
+		'''
+		After six true melee hits, the blade accrues a powerful charge.
+		The first charged hit deals double damage, but each hit after that deals diminishing damage returns, capped at 60% reduced damage.
+		Charged hits inflict Static Discharge for 5 seconds.
+		'''
+	SchematicKnowledgeTooltip1:
+		'''
+		Constructed solely as a test of the capabilities of Wulfrum when combined with higher technology.
+		Ultimately, it lacked a significant use case compared to other, more robust weaponry such as the [i:CalamityMod/Auger] P-GSS Auger.
+		That said, it does have a singular strength: it is very cheap to produce.
+		As such, the blueprints for it have sat untouched ever since the initial testing, and likely will continue to remain so.
+		'''
+}
+
+NightGazer: {
+	DisplayName: Night Gazer
+	Tooltip:
+		'''
+		An automaton of otherworldly properties.
+		Shoots three shots at a time that weakly home in on enemies and inflict Galvanic Corrosion.
+		Each Gazer consumes 2 minion slots.
+		'''
+}
+
+Proxima: {
+	DisplayName: Proxima
+	Tooltip: ""
+}
+
+AstralScepter: {
+	DisplayName: Twinkle-Ping Prophecy
+	Tooltip: Creates an astral burst on the cursor that spreads the Astral Infection and releases 5 astral crystals.
+}
+
+UnfathomableConglomeration: {
+	DisplayName: Unfathomable Conglomeration
+	Tooltip:
+		'''
+		Combines the effects of [i:CalamityMod/TheAmalgam] The Amalgam and the [i:Talid/ShadeHeart] Shade Heart.
+
+		[i:Talid/ShadeHeart]Grants immunity to Shimmering Flames, God Slayer Inferno, and Defilement.
+		[i:Talid/ShadeHeart]26% increased all-class damage.
+		[i:Talid/ShadeHeart]All classes ignore 37 points of enemy defense.
+		[i:Talid/ShadeHeart]21% Incoming Damage Reduction.
+		[i:Talid/ShadeHeart]Minions have a chance to release 6 rotten stars on hit that inflict several debuffs. The chance gets lower with more minions summoned.
+		[i:Talid/ShadeHeart]You Emit Light.
+		[i:Talid/ShadeHeart][i:CalamityMod/TheAmalgam] Taking damage confuses nearby enemies, spawns a dank creeper, and releases 4 Rotten Stars that inflict several debuffs.
+		[i:CalamityMod/TheAmalgam] The dank creeper flies above you, exploding into several shaderain clouds
+		[i:CalamityMod/TheAmalgam] All attacks inflict a variety of debuffs, 225% increased elemental debuff damage.
+		[i:CalamityMod/TheAmalgam] Most buffs last twice as long, and persist after dying.
+		[i:CalamityMod/TheAmalgam] Grants or improves the ability to dodge attacks
+		[i:CalamityMod/TheAmalgam] After dodging, summon damage and crit chance are boosted by 10%
+
+		'It smells 200 times worse than it looks'
+		'''
+}
+
+CharmOfEgo: {
+	DisplayName: Charm Of Ego
+	Tooltip:
+		'''
+		Scepter Class and Thrower Class critical strikes have a 1 in 3 chance to create a burst of God Slayer Fire.
+		Bursts inflict God Slayer Inferno for 10 seconds and Galvanic Corrosion for 5 seconds.
+		'''
+}
+
+Rigel: {
+	DisplayName: Rigel
+	Tooltip: ""
+}
+
+StatigelStrideVisor: {
+	DisplayName: Statigel Stride Visor
+	Tooltip: ""
+}
+
+CrashCourse: {
+	DisplayName: Crash Course
+	Tooltip:
+		'''
+		Calls two meteors to smash into one another, inflicting Descendant Inferno and spreading the Astral Infection.
+		On collision, the meteors break into a spray of molten slag that homes in on enemies and ignites them.
+		'''
+}
+
+ApostasysPunishment: {
+	DisplayName: Apostasy's Punishment
+	Tooltip:
+		'''
+		Conjures gravity-affected holy fireballs.
+		Throws create a burst of fireballs upon returning.
+		'Abandoners of the faith shall be dealt with the same way we deal with enemies of the faith.'
+		'''
+}
+
+DevotedHeartCharm: {
+	DisplayName: Devoted Heart Charm
+	Tooltip: ""
+}
+
+BrimstoneScroll: {
+	DisplayName: Brimstone Scroll
+	Tooltip: Thrown scepters create three Brimstone Sigils on hit that fire a barrage of brimstone darts at enemies.
+}

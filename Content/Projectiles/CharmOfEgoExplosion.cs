@@ -1,8 +1,8 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using CalamityMod.Buffs.DamageOverTime;
 using CalamityMod.Buffs.StatDebuffs;
-using DestroyerTest.Common;
-using FranciumCalamityWeapons.Common;
+using Talid.Common;
+using TalidCalamity.Common;
 using Microsoft.Xna.Framework;
 using OpusLib.Content.Particles;
 using Terraria;
@@ -11,7 +11,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles
+namespace TalidCalamity.Content.Projectiles
 {
     public class CharmOfEgoExplosion : ModProjectile
     {

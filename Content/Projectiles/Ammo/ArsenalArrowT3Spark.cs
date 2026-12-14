@@ -1,11 +1,11 @@
-using DestroyerTest.Common;
-using FranciumCalamityWeapons.Content.Debuffs;
+using Talid.Common;
+using TalidCalamity.Content.Debuffs;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Ammo
+namespace TalidCalamity.Content.Projectiles.Ammo
 {
     public class ArsenalArrowT3Spark : ModProjectile
     {

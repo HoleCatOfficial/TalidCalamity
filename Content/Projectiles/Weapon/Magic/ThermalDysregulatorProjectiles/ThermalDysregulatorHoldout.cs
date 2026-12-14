@@ -1,5 +1,5 @@
 using System;
-using FranciumCalamityWeapons.Content.Ranged;
+using TalidCalamity.Content.Ranged;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -7,7 +7,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Magic.ThermalDysregulatorProjectiles
+namespace TalidCalamity.Content.Projectiles.Weapon.Magic.ThermalDysregulatorProjectiles
 {
     public class ThermalDysregulatorHoldout : ModProjectile
     {
@@ -188,7 +188,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Magic.ThermalDysreg
             switch (SelectedMode)
             {
                 case FireMode.Normal:
-                    SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/MagmaLaserShoot"), Projectile.Center);
+                    SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/MagmaLaserShoot"), Projectile.Center);
                     for (int i = 0; i < 6; i++)
                     {
                         Vector2 perturbedDirection = direction.RotatedByRandom(MathHelper.ToRadians(10));
@@ -244,7 +244,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Magic.ThermalDysreg
                     }
                     break;
                 case FireMode.MagmaMine:
-                    SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/PyreMineShoot"), Projectile.Center);
+                    SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/PyreMineShoot"), Projectile.Center);
                     Vector2 fireDirection = Projectile.rotation.ToRotationVector2();
 
                     // Use the adjusted fire direction
@@ -266,7 +266,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Magic.ThermalDysreg
 
                         if (PyreFlameSoundTimer == 5)  // you can rename this var to differentiate
                         {
-                            SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/PyreFlameShoot"), Projectile.Center);
+                            SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/PyreFlameShoot"), Projectile.Center);
                         }
                         PyreFlameSoundTimer--;
                         if (PyreFlameSoundTimer <= 0)

@@ -1,15 +1,15 @@
 ﻿using CalamityMod.Items.Materials;
 using CalamityMod.Items.Placeables.FurnitureMonolith;
 using CalamityMod.Projectiles.Typeless;
-using DestroyerTest.Content.Scepter;
-using DestroyerTest.Rarity.Scepter;
-using FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter;
+using Talid.Content.Scepter;
+using Talid.Rarity.Scepter;
+using TalidCalamity.Content.Projectiles.Weapon.Scepter;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Scepter
+namespace TalidCalamity.Content.Scepter
 {
     public class AstralScepter : ScepterItem
     {

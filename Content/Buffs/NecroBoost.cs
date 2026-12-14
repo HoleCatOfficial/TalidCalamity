@@ -1,11 +1,11 @@
-using DestroyerTest.Common;
-using FranciumCalamityWeapons.Content.Projectiles;
+using Talid.Common;
+using TalidCalamity.Content.Projectiles;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Buffs
+namespace TalidCalamity.Content.Buffs
 {
 
     public class NecroBoost : ModBuff

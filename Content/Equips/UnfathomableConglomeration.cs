@@ -4,13 +4,14 @@ using CalamityMod.Buffs.DamageOverTime;
 using CalamityMod.CalPlayer;
 using CalamityMod.Items.Accessories;
 using CalamityMod.Items.Materials;
+using CalamityMod.Rarities;
 using CalamityMod.Tiles.Furniture.CraftingStations;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Particles;
-using FranciumCalamityWeapons.Common;
-using FranciumCalamityWeapons.Common.Rarities;
-using FranciumCalamityWeapons.Content.Projectiles;
+using Talid.Content.Buffs;
+using Talid.Content.Equips;
+using Talid.Content.Particles;
+using TalidCalamity.Common;
+using TalidCalamity.Common.Rarities;
+using TalidCalamity.Content.Projectiles;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using OpusLib.Content.Helpers;
@@ -20,7 +21,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Equips
+namespace TalidCalamity.Content.Equips
 {
     public class UnfathomableConglomeration : ModItem
     {
@@ -35,7 +36,7 @@ namespace FranciumCalamityWeapons.Content.Equips
             Item.width = 72;
             Item.height = 104;
             Item.accessory = true;
-            Item.rare = ModContent.RarityType<NewCosmicRarity>();
+            Item.rare = ModContent.RarityType<CosmicPurple>();
             Item.value = Item.sellPrice(platinum: 6);
             Item.expert = true;
             Item.expertOnly = true;
@@ -43,23 +44,7 @@ namespace FranciumCalamityWeapons.Content.Equips
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            CalamityPlayer modPlayer = player.Calamity();
-            modPlayer.rBrain = true;
-            modPlayer.amalgam = true;
             player.brainOfConfusionItem = Item;
-            modPlayer.HeatDebuffMultiplier += 2.25f;
-            modPlayer.ColdDebuffMultiplier += 2.25f;
-            modPlayer.SicknessDebuffMultiplier += 2.25f;
-            modPlayer.WaterDebuffMultiplier += 2.25f;
-            modPlayer.ElectricDebuffMultiplier += 2.25f;
-
-
-            player.buffImmune[ModContent.BuffType<ShimmeringFlames>()] = true;
-            player.buffImmune[ModContent.BuffType<GodSlayerInferno>()] = true;
-            player.buffImmune[ModContent.BuffType<Defilement>()] = true;
-            player.GetDamage(DamageClass.Generic) += 0.26f;
-            player.GetArmorPenetration(DamageClass.Generic) += 37;
-            player.endurance += 0.21f;
 
             float prog = Opus.Sine(0f, 1f, 0.05f);
             Lighting.AddLight(player.Center, OpusColorUtils.MultiLerp(prog, DTUtilsCalamity.UC_Colormap).ToVector3() * 0.1f);
@@ -92,6 +77,25 @@ namespace FranciumCalamityWeapons.Content.Equips
         {
             if (Active)
             {
+                CalamityPlayer modPlayer = Player.Calamity();
+                modPlayer.rBrain = true;
+                modPlayer.amalgam = true;
+
+                modPlayer.HeatDebuffMultiplier += 2.25f;
+                modPlayer.ColdDebuffMultiplier += 2.25f;
+                modPlayer.SicknessDebuffMultiplier += 2.25f;
+                modPlayer.WaterDebuffMultiplier += 2.25f;
+                modPlayer.ElectricDebuffMultiplier += 2.25f;
+
+
+                Player.buffImmune[ModContent.BuffType<ShimmeringFlames>()] = true;
+                Player.buffImmune[ModContent.BuffType<GodSlayerInferno>()] = true;
+                Player.buffImmune[ModContent.BuffType<Defilement>()] = true;
+                Player.GetDamage(DamageClass.Generic) += 0.26f;
+                Player.GetArmorPenetration(DamageClass.Generic) += 37;
+                Player.endurance += 0.21f;
+
+
                 TexRot += 0.05f * Player.direction;
 
                 LerpingSpark Spark = new LerpingSpark();

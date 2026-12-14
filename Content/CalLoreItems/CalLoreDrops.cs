@@ -1,9 +1,9 @@
-﻿using DestroyerTest.Content.Entities;
+﻿using Talid.Content.Entities;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.CalLoreItems
+namespace TalidCalamity.Content.CalLoreItems
 {
     public class CalLoreDrops : GlobalNPC
     {

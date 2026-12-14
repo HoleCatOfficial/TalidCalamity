@@ -2,14 +2,14 @@
 using CalamityMod;
 using CalamityMod.Items.Materials;
 using CalamityMod.Tiles.Furniture.CraftingStations;
-using DestroyerTest.Content.MeleeWeapons;
-using FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee;
+using Talid.Content.MeleeWeapons;
+using TalidCalamity.Content.Projectiles.Weapon.Melee;
 using GlowmaskHelper.Content;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Melee
+namespace TalidCalamity.Content.Melee
 {
     [AutoloadGlowmask]
     public class Deuxième : ModItem

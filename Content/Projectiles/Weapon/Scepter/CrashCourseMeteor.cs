@@ -1,9 +1,9 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using CalamityMod.Buffs.StatDebuffs;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
+using Talid.Common;
+using Talid.Content.Particles;
+using Talid.Content.Projectiles.Weapon.Scepter;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -15,7 +15,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class CrashCourseMeteor : ModProjectile
     {
@@ -95,8 +95,8 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
             Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<CrashCourseExplosion>(), Projectile.damage, 0f, Projectile.owner);
 
             SoundEngine.PlaySound(SoundID.DD2_KoboldExplosion, Projectile.Center);
-            SoundEngine.PlaySound(DTAssetLib.Impacts.LightMetalHit with { PitchVariance = 0.1f, Volume = 0.1f }, Projectile.Center);
-            SoundEngine.PlaySound(DTAssetLib.Impacts.EnergyBounce with { Pitch = -0.5f, PitchVariance = 0.1f }, Projectile.Center);
+            SoundEngine.PlaySound(DTAssetLib.Impacts.LightMetalHit with { PitchVariance = 0.1f, Volume = 0.2f }, Projectile.Center);
+            SoundEngine.PlaySound(DTAssetLib.Impacts.EnergyBounce with { Pitch = -0.5f, PitchVariance = 0.1f, Volume = 0.5f }, Projectile.Center);
 
             FireRing fire1 = new();
             fire1.Prepare(Projectile.Center, Vector2.Zero, Main.rand.NextBool() ? new Color(237, 93, 83) : new Color(64, 185, 193), 0.01f, 0.0001f, 0.1f, BlendState.Additive);

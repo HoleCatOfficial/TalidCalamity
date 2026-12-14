@@ -1,16 +1,17 @@
 using System.Linq;
 using BreadLibrary.Core.Utilities;
 using CalamityMod.Buffs.DamageOverTime;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
+using Talid.Common;
+using Talid.Common.Interfaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using OpusLib.Content.Helpers;
 
-namespace FranciumCalamityWeapons.Content.Projectiles
+namespace TalidCalamity.Content.Projectiles
 {
     public class CosmicStarBlue : ModProjectile, IHomingProjectile
     {
@@ -72,7 +73,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles
 
             Opus.DrawGlowOnProj(Projectile, CosmicBlue, true);
 
-            Opus.DrawTextureOnProj(DTAssetLib.Star(3), Projectile, DTColorUtils.Pastel(CosmicBlue, 0.5f), true, 0f, 0.9f, 0.9f);
+            Opus.DrawTextureOnProj(DTAssetLib.Star(3), Projectile, OpusColorUtils.Pastel(CosmicBlue, 0.5f), true, 0f, 0.9f, 0.9f);
 
             spriteBatch.ResetToDefault();
 

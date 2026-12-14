@@ -1,10 +1,10 @@
 using CalamityMod;
-using DestroyerTest.Rarity.Scepter;
+using Talid.Rarity.Scepter;
 using GlowmaskHelper.Content;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Equips.AbyssalNeptuneSet
+namespace TalidCalamity.Content.Equips.AbyssalNeptuneSet
 {
     [AutoloadGlowmask]
     [AutoloadEquip(EquipType.Legs)]

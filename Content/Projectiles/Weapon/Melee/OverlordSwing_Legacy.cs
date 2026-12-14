@@ -9,7 +9,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee
+namespace TalidCalamity.Content.Projectiles.Weapon.Melee
 {
     // ExampleCustomSwingSword is an example of a sword with a custom swing using a held projectile
     // This is great if you want to make melee weapons with complex swing behavior
@@ -231,7 +231,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee
 
             if (Timer >= prepTime)
             {
-                SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/Swing1"));  // Play sword sound here since playing it on spawn is too early
+                SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/Swing1"));  // Play sword sound here since playing it on spawn is too early
                 CurrentStage = AttackStage.Execute; // If attack is over prep time, we go to next stage
             }
         }
@@ -247,7 +247,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee
 
                 if (Timer == (int)(execTime * SPINTIME * 3 / 4))
                 {
-                    SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/Swing1")); // Play sword sound again
+                    SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/Swing1")); // Play sword sound again
                     Projectile.ResetLocalNPCHitImmunity(); // Reset the local npc hit immunity for second half of spin
                 }
 
@@ -286,7 +286,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee
             player.GetModPlayer<ScreenshakePlayer>().screenshakeMagnitude = 8;
             player.GetModPlayer<ScreenshakePlayer>().screenshakeTimer = 24;
             Lighting.AddLight(target.Center, entityhitcolor.ToVector3() * 0.8f);
-            SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/GalaxySmasherSmash"));
+            SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/GalaxySmasherSmash"));
             Vector2 Flamedirection = new Vector2((float)Math.Cos(MathHelper.ToRadians(90)), (float)Math.Sin(MathHelper.ToRadians(90)));
             Vector2 Frostdirection = new Vector2((float)Math.Cos(MathHelper.ToRadians(270)), (float)Math.Sin(MathHelper.ToRadians(270)));
             Projectile.NewProjectile(Entity.GetSource_OnHit(target), Projectile.Center, Flamedirection, ModContent.ProjectileType<CosmicStarPink>(), 1600, 8, Main.myPlayer);

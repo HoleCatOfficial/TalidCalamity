@@ -3,16 +3,16 @@ using CalamityMod.Items.Armor.Silva;
 using CalamityMod.Items.Materials;
 using CalamityMod.Items.Placeables.Abyss;
 using CalamityMod.Tiles.Furniture.CraftingStations;
-using DestroyerTest;
-using DestroyerTest.Common;
-using FranciumCalamityWeapons.Content.Buffs;
+using Talid;
+using Talid.Common;
+using TalidCalamity.Content.Buffs;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Equips
+namespace TalidCalamity.Content.Equips
 {
 
     [AutoloadEquip(EquipType.Head)]
@@ -50,7 +50,7 @@ namespace FranciumCalamityWeapons.Content.Equips
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = Language.GetTextValue("Mods.FranciumCalamityWeapons.Items.SilvaCrown.SetBonus");
+            player.setBonus = Language.GetTextValue("Mods.TalidCalamity.Items.SilvaCrown.SetBonus");
             player.ScepterClass().ThrowSpeedModifier += 2.25f;
             player.ScepterClass().ShotBounceModifier += 4;
             player.Calamity().silvaSet = true;
@@ -99,7 +99,7 @@ namespace FranciumCalamityWeapons.Content.Equips
                 if (Cooldown == 1)
                 {
 
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Corpse/TeleportSetPosition") with { PitchVariance = 0.5f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Corpse/TeleportSetPosition") with { PitchVariance = 0.5f }, Player.Center);
                 }
 
                 if (Cooldown == 1199)
@@ -107,7 +107,7 @@ namespace FranciumCalamityWeapons.Content.Equips
                     TrySpawnProjectilesFromAttendant = false;
                 }
 
-                if (DestroyerTestMod.ArmorSetBonusHotKey.JustPressed && Cooldown <= 0 && !TrySpawnProjectilesFromAttendant)
+                if (TalidMod.ArmorSetBonusHotKey.JustPressed && Cooldown <= 0 && !TrySpawnProjectilesFromAttendant)
                 {
                     TrySpawnProjectilesFromAttendant = true;
                     Cooldown = 1200;

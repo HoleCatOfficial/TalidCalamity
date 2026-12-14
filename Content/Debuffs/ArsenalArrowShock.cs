@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Debuffs
+namespace TalidCalamity.Content.Debuffs
 {
     public class ArsenalArrowShock : ModBuff
     {

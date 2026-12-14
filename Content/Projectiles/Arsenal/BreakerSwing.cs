@@ -1,8 +1,8 @@
 ﻿using System;
 using CalamityMod.Buffs.DamageOverTime;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using FranciumCalamityWeapons.Content.Melee;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
+using TalidCalamity.Content.Melee;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -10,7 +10,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Arsenal
+namespace TalidCalamity.Content.Projectiles.Arsenal
 {
 
     public class BreakerSwing : BaseBroadswordProjectile

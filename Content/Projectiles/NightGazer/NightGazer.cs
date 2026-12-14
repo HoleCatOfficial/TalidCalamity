@@ -1,5 +1,5 @@
 ﻿using System;
-using FranciumCalamityWeapons.Content.Buffs;
+using TalidCalamity.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,7 +11,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.NightGazer
+namespace TalidCalamity.Content.Projectiles.NightGazer
 {
     public class NightGazerProjectile : ModProjectile
     {
@@ -78,8 +78,8 @@ namespace FranciumCalamityWeapons.Content.Projectiles.NightGazer
         {
             Texture2D[] tentacleTexture = new Texture2D[2]
             {
-                ModContent.Request<Texture2D>("FranciumCalamityWeapons/Content/Projectiles/NightGazer/NightGazerTentacleL").Value,
-                ModContent.Request<Texture2D>("FranciumCalamityWeapons/Content/Projectiles/NightGazer/NightGazerTentacleR").Value,
+                ModContent.Request<Texture2D>("TalidCalamity/Content/Projectiles/NightGazer/NightGazerTentacleL").Value,
+                ModContent.Request<Texture2D>("TalidCalamity/Content/Projectiles/NightGazer/NightGazerTentacleR").Value,
             };
 
             for (int t = 0; t < 4; t++)

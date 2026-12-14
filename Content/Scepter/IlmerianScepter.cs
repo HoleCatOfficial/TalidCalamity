@@ -1,20 +1,20 @@
 using CalamityMod.Items.Materials;
 using CalamityMod.Items.Placeables.SunkenSea;
 using CalamityMod.Tiles.FurnitureNavystone.FurnitureAncientNavystone;
-using DestroyerTest.Content.Scepter;
-using DestroyerTest.Rarity.Scepter;
-using FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter;
+using Talid.Content.Scepter;
+using Talid.Rarity.Scepter;
+using TalidCalamity.Content.Projectiles.Weapon.Scepter;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Scepter
+namespace TalidCalamity.Content.Scepter
 {
 
     public class IlmerianScepter : ScepterItem
     {
-        SoundStyle Spine = new SoundStyle("FranciumCalamityWeapons/Audio/IlmerisSpine");
+        SoundStyle Spine = new SoundStyle("TalidCalamity/Audio/IlmerisSpine");
         public override int Width => 54;
         public override int Height => 54;
 

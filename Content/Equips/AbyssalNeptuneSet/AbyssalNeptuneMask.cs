@@ -1,14 +1,14 @@
 using CalamityMod;
-using DestroyerTest.Common;
-using DestroyerTest.Rarity.Scepter;
-using FranciumCalamityWeapons.Common;
+using Talid.Common;
+using Talid.Rarity.Scepter;
+using TalidCalamity.Common;
 using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Equips.AbyssalNeptuneSet
+namespace TalidCalamity.Content.Equips.AbyssalNeptuneSet
 {
     [AutoloadGlowmask]
     [AutoloadEquip(EquipType.Head)]

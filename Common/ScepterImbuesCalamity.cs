@@ -1,12 +1,12 @@
 
 using CalamityMod.Buffs.DamageOverTime;
-using DestroyerTest.Content.Projectiles.ParentClasses;
+using Talid.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Common
+namespace TalidCalamity.Common
 {
     public class ScepterImbuesCalamity : GlobalProjectile
     {

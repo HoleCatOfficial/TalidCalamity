@@ -1,4 +1,4 @@
-namespace FranciumCalamityWeapons.Common.Items
+namespace TalidCalamity.Common.Items
 {
     /*
     public class DashGlobalItem : GlobalItem

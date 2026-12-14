@@ -5,7 +5,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.StealthStrike
+namespace TalidCalamity.Content.Projectiles.StealthStrike
 {
     // This Example show how to implement simple homing projectile
     // Can be tested with ExampleCustomAmmoGun
@@ -66,7 +66,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.StealthStrike
                 0
             );
 
-            Texture2D glowTexture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/StarParticle").Value;
+            Texture2D glowTexture = ModContent.Request<Texture2D>("Talid/Content/Particles/StarParticle").Value;
             Main.EntitySpriteDraw(
                 glowTexture,
                 Projectile.Center - Main.screenPosition,

@@ -1,12 +1,12 @@
 
 using CalamityMod.Items.Materials;
-using FranciumCalamityWeapons.Common.Rarities;
-using FranciumCalamityWeapons.Content.Projectiles.Ammo;
+using TalidCalamity.Common.Rarities;
+using TalidCalamity.Content.Projectiles.Ammo;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Ammunition
+namespace TalidCalamity.Content.Ammunition
 {
     public class ArsenalArrowT1 : ModItem
     {

@@ -3,14 +3,14 @@ using CalamityMod;
 using CalamityMod.CustomRecipes;
 using CalamityMod.Items.Materials;
 using CalamityMod.World;
-using FranciumCalamityWeapons.Content.Projectiles.Arsenal;
+using TalidCalamity.Content.Projectiles.Arsenal;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Melee
+namespace TalidCalamity.Content.Melee
 {
     public class Breaker : ModItem
     {
@@ -47,8 +47,8 @@ namespace FranciumCalamityWeapons.Content.Melee
 
         public static void InsertKnowledgeTooltip(List<TooltipLine> tooltips, int tier, bool allowOldWorlds = false)
         {
-            Mod m = ModContent.GetInstance<FranciumCalamityWeapons>();
-            TooltipLine line = new TooltipLine(m, "SchematicKnowledge1", Language.GetTextValue("Mods.FranciumCalamityWeapons.Items.Breaker.SchematicKnowledgeTooltip1"));
+            Mod m = ModContent.GetInstance<TalidCalamity>();
+            TooltipLine line = new TooltipLine(m, "SchematicKnowledge1", Language.GetTextValue("Mods.TalidCalamity.Items.Breaker.SchematicKnowledgeTooltip1"));
             line.OverrideColor = Color.Cyan;
 
             bool allowedDueToOldWorld = allowOldWorlds && CalamityWorld.IsWorldAfterDraedonUpdate;

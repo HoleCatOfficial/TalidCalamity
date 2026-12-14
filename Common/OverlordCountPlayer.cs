@@ -1,10 +1,10 @@
-using FranciumCalamityWeapons.Content.Melee;
+using TalidCalamity.Content.Melee;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Common
+namespace TalidCalamity.Common
 {
     public class OverlordCountPlayer : ModPlayer
     {

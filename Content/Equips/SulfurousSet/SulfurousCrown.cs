@@ -1,14 +1,14 @@
-using DestroyerTest;
-using DestroyerTest.Common;
-using DestroyerTest.Rarity.Scepter;
-using FranciumCalamityWeapons.Content.Buffs;
+using Talid;
+using Talid.Common;
+using Talid.Rarity.Scepter;
+using TalidCalamity.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Equips.SulfurousSet
+namespace TalidCalamity.Content.Equips.SulfurousSet
 {
     [AutoloadEquip(EquipType.Head)]
     public class SulfurousCrown : ModItem
@@ -34,8 +34,8 @@ namespace FranciumCalamityWeapons.Content.Equips.SulfurousSet
         }
 
         public int cooldown = 0;
-        public SoundStyle Bonus = new SoundStyle("FranciumCalamityWeapons/Audio/SulfurBoost") { MaxInstances = 0, PitchVariance = 0.3f };
-        public SoundStyle Regen = new SoundStyle("FranciumCalamityWeapons/Audio/CalamityEntropy_AbyssBlade") { MaxInstances = 0, PitchVariance = 0.3f };
+        public SoundStyle Bonus = new SoundStyle("TalidCalamity/Audio/SulfurBoost") { MaxInstances = 0, PitchVariance = 0.3f };
+        public SoundStyle Regen = new SoundStyle("TalidCalamity/Audio/CalamityEntropy_AbyssBlade") { MaxInstances = 0, PitchVariance = 0.3f };
 
         public override void UpdateArmorSet(Player player)
         {
@@ -48,7 +48,7 @@ namespace FranciumCalamityWeapons.Content.Equips.SulfurousSet
             {
                 SoundEngine.PlaySound(Regen, player.Center);
             }
-            if (DestroyerTestMod.ArmorSetBonusHotKey.JustPressed)
+            if (TalidMod.ArmorSetBonusHotKey.JustPressed)
             {
                 player.AddBuff(ModContent.BuffType<SulfurEmpowerment>(), 600);
                 SoundEngine.PlaySound(Bonus, player.Center);

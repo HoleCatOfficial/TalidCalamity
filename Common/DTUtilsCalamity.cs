@@ -6,7 +6,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Common
+namespace TalidCalamity.Common
 {
     public class DTUtilsCalamity
     {
@@ -51,7 +51,7 @@ namespace FranciumCalamityWeapons.Common
 
     public class DTAssetLibCalamity
     {
-        public static readonly string AudioPath = "FranciumCalamityWeapons/Audio";
+        public static readonly string AudioPath = "TalidCalamity/Audio";
         public struct StealthStrike
         {
             public static SoundStyle SpearOfAspiration = new SoundStyle($"{AudioPath}/SpearOfAspirationStealthStrike");
@@ -59,9 +59,9 @@ namespace FranciumCalamityWeapons.Common
 
         public struct OverlordBar
         {
-            public static Asset<Texture2D> Frame = ModContent.Request<Texture2D>("FranciumCalamityWeapons/Content/Extras/OverlordBarFrame");
-            public static Asset<Texture2D> Front = ModContent.Request<Texture2D>("FranciumCalamityWeapons/Content/Extras/OverlordBarFront");
-            public static Asset<Texture2D> Back = ModContent.Request<Texture2D>("FranciumCalamityWeapons/Content/Extras/OverlordBarBack");
+            public static Asset<Texture2D> Frame = ModContent.Request<Texture2D>("TalidCalamity/Content/Extras/OverlordBarFrame");
+            public static Asset<Texture2D> Front = ModContent.Request<Texture2D>("TalidCalamity/Content/Extras/OverlordBarFront");
+            public static Asset<Texture2D> Back = ModContent.Request<Texture2D>("TalidCalamity/Content/Extras/OverlordBarBack");
         }
     }
 

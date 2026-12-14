@@ -4,7 +4,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Magic.ThermalDysregulatorProjectiles
+namespace TalidCalamity.Content.Projectiles.Weapon.Magic.ThermalDysregulatorProjectiles
 {
 
     public class PyreMine : ModProjectile
@@ -42,7 +42,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Magic.ThermalDysreg
 
             Player player = Main.player[Projectile.owner];
             int damage = player.GetWeaponDamage(player.HeldItem);
-            SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/PyreMineBlast"), Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/PyreMineBlast"), Projectile.Center);
 
             for (int i = 0; i < Main.npc.Length; i++)
             {

@@ -1,12 +1,13 @@
 using CalamityMod.Items.Materials;
-using DestroyerTest.Content.Scepter;
-using DestroyerTest.Rarity.Scepter;
-using FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter;
+using Talid.Content.Scepter;
+using Talid.Rarity.Scepter;
+using TalidCalamity.Content.Projectiles.Weapon.Scepter;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Scepter
+namespace TalidCalamity.Content.Scepter
 {
     public class BrimstoneScepter : ScepterItem
     {
@@ -24,7 +25,7 @@ namespace FranciumCalamityWeapons.Content.Scepter
             base.SetDefaults();
 
             // Override stats unique to this scepter
-            ShootDMG = 40;
+            ShootDMG = 60;
             ShootCrit = 4;
             ThrowCrit = 14;
             KB = 6;
@@ -34,6 +35,8 @@ namespace FranciumCalamityWeapons.Content.Scepter
             // Assign projectile types
             ShootID = ModContent.ProjectileType<BrimstoneShot>();
             ThrowID = ModContent.ProjectileType<BrimstoneScepterThrown>();
+
+            ShootSound = new SoundStyle("CalamityMod/Sounds/Custom/BrimstoneElemental/BrimstoneDartRing", 3);
 
             // Refresh defaults after overriding values
             base.SetDefaults();

@@ -1,8 +1,8 @@
-﻿using FranciumCalamityWeapons.Content.Projectiles.NightGazer;
+﻿using TalidCalamity.Content.Projectiles.NightGazer;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Buffs
+namespace TalidCalamity.Content.Buffs
 {
 
     public class NightGazerBuff : ModBuff

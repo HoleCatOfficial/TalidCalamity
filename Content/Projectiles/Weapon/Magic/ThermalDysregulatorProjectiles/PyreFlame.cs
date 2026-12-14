@@ -1,16 +1,16 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
+using Talid.Common;
 using Microsoft.Xna.Framework;
 using OpusLib.Content.Particles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Magic.ThermalDysregulatorProjectiles
+namespace TalidCalamity.Content.Projectiles.Weapon.Magic.ThermalDysregulatorProjectiles
 {
     public class PyreFlame : ModProjectile
     {
-        public override string Texture => "FranciumCalamityWeapons/Content/Particles/ParticleDrawEntity";
+        public override string Texture => "TalidCalamity/Content/Particles/ParticleDrawEntity";
         public override void SetDefaults()
         {
             Projectile.width = 80; // The width of projectile hitbox

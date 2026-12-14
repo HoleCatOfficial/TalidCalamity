@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
-using DestroyerTest.Common;
-using FranciumCalamityWeapons.Common;
+using Talid.Common;
+using TalidCalamity.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -9,7 +9,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee
+namespace TalidCalamity.Content.Projectiles.Weapon.Melee
 {
     public class DeuxiemeStar : ModProjectile
     {

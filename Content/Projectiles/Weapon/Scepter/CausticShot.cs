@@ -1,12 +1,13 @@
 using CalamityMod.Buffs.StatDebuffs;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
+using Talid.Common;
+using Talid.Content.Projectiles.Weapon.Scepter;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Talid.Content.Projectiles.ParentClasses;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class CausticShot : ScepterShot
     {

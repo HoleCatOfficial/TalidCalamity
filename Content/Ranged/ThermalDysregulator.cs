@@ -1,11 +1,11 @@
 using CalamityMod.Items.Materials;
 using CalamityMod.Items.Placeables.Abyss;
-using FranciumCalamityWeapons.Content.Projectiles.Weapon.Magic.ThermalDysregulatorProjectiles;
+using TalidCalamity.Content.Projectiles.Weapon.Magic.ThermalDysregulatorProjectiles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Ranged
+namespace TalidCalamity.Content.Ranged
 {
     public class ThermalDysregulator : ModItem
     {

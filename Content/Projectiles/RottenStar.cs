@@ -1,11 +1,11 @@
 ﻿using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
 using CalamityMod.Buffs.DamageOverTime;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
-using FranciumCalamityWeapons.Common;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Buffs;
+using Talid.Content.Particles;
+using TalidCalamity.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -14,7 +14,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles
+namespace TalidCalamity.Content.Projectiles
 {
     public class RottenStar : ModProjectile, IHomingProjectile
     {
@@ -69,7 +69,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles
 
             SpriteBatch spriteBatch = Main.spriteBatch;
 
-            DTTrail.DrawTrail(spriteBatch, DTAssetLib.Streak(6, true).Value, Projectile.OldCenter().ToList(), Projectile.oldRot.ToList(), 15, Color.White with { A = 0 }, trailOffset);
+            DTTrail.DrawTrail(spriteBatch, DTAssetLib.Square.Value, Projectile.OldCenter().ToList(), Projectile.oldRot.ToList(), 4, Color.White, trailOffset);
 
             Opus.DrawTextureOnProj(DTAssetLib.Star(3), Projectile, Color.White with { A = 0 }, true, 0f, 0.9f, 0.9f);
 
@@ -91,25 +91,27 @@ namespace FranciumCalamityWeapons.Content.Projectiles
 
             Color[] HalfOpacityMap = DTUtilsCalamity.UC_Colormap.Select(n =>
             {
-                n.R = (byte)(n.R * 0.08f);
-                n.G = (byte)(n.G * 0.08f);
-                n.B = (byte)(n.B * 0.08f);
-                n.A = (byte)(n.A * 0.08f);
+                n.R = (byte)(n.R * 0.05f);
+                n.G = (byte)(n.G * 0.05f);
+                n.B = (byte)(n.B * 0.05f);
+                n.A = (byte)(n.A * 0.05f);
                 return n;
             }
             ).ToArray();
 
-            PointGlowPreMultiplied Glow = new();
-            Glow.Initialize(Projectile.Center, Projectile.velocity * 0.1f, DTUtilsCalamity.UC_Colormap[3] * 0.5f, 1.5f, 30);
-            ParticleEngine.BehindProjectiles.Add(Glow);
+            if (Main.rand.NextBool(5))
+            {
+                LerpingFire Fire = new();
+                Fire.PrepareFire(Projectile.Center, Projectile.velocity * 0.1f, DTUtils.RandomDirection(2), Main.rand.NextFloat(0.01f, 0.15f), HalfOpacityMap, 0.7f, 60, FireDrawMode.Additive);
+                ParticleEngine.BehindProjectiles.Add(Fire);
+            }
 
-            LerpingFire Fire = new();
-            Fire.PrepareFire(Projectile.Center, Projectile.velocity * 0.1f, DTUtils.RandomDirection(2), 0.01f, HalfOpacityMap, 0.7f, 30, FireDrawMode.Additive);
-            ParticleEngine.BehindProjectiles.Add(Fire);
-
-            LerpingFire Fire2 = new();
-            Fire2.PrepareFire(Projectile.Center, Projectile.velocity * 0.1f, DTUtils.RandomDirection(2), 0.01f, HalfOpacityMap, 0.25f, 30, FireDrawMode.Additive);
-            ParticleEngine.BehindProjectiles.Add(Fire2);
+            if (Main.rand.NextBool(5))
+            {
+                LerpingFire Fire2 = new();
+                Fire2.PrepareFire(Projectile.Center, Projectile.velocity * 0.1f, DTUtils.RandomDirection(2), Main.rand.NextFloat(0.01f, 0.15f), HalfOpacityMap, 0.25f, 60, FireDrawMode.Additive);
+                ParticleEngine.BehindProjectiles.Add(Fire2);
+            }
 
             Lighting.AddLight(Projectile.Center, ColorLib.TenebrisGradient.ToVector3() * 0.2f);
 

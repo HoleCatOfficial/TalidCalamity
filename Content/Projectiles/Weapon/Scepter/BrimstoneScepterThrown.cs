@@ -1,11 +1,11 @@
 using CalamityMod.Dusts;
-using DestroyerTest.Content.Projectiles.ParentClasses;
+using Talid.Content.Projectiles.ParentClasses;
 using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     [AutoloadGlowmask]
     public class BrimstoneScepterThrown : ThrownScepter

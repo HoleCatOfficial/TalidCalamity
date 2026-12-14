@@ -1,12 +1,12 @@
 using CalamityMod.Buffs.StatDebuffs;
-using DestroyerTest.Common;
+using Talid.Common;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Buffs
+namespace TalidCalamity.Content.Buffs
 {
 
     public class SulfurEmpowerment : ModBuff

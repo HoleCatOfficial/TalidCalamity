@@ -1,7 +1,7 @@
 using BreadLibrary.Core.Graphics.Particles;
 using CalamityMod.Buffs.StatDebuffs;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
+using Talid.Common;
+using Talid.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,7 +11,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class CausticBlob : ModProjectile
     {
@@ -86,7 +86,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
         public override void OnKill(int timeLeft)
         {
             Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<CausticAoE>(), 30, 0f, Projectile.owner);
-            SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/CausticImpactLarge") with { PitchVariance = 2f, Volume = 0.6f, MaxInstances = 0 }, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/CausticImpactLarge") with { PitchVariance = 2f, Volume = 0.6f, MaxInstances = 0 }, Projectile.Center);
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Buffs
+namespace TalidCalamity.Content.Buffs
 {
 
     public class UltraRegen : ModBuff

@@ -1,8 +1,9 @@
 using System;
 using CalamityMod.Items.Materials;
+using CalamityMod.Rarities;
 using CalamityMod.Tiles.Furniture.CraftingStations;
-using DestroyerTest.Common;
-using FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter;
+using Talid.Common;
+using TalidCalamity.Content.Projectiles.Weapon.Scepter;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -10,7 +11,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Scepter
+namespace TalidCalamity.Content.Scepter
 {
     public class GodSlayerScepter : ModItem
     {
@@ -20,7 +21,7 @@ namespace FranciumCalamityWeapons.Content.Scepter
         }
         //Weapon Properties
 
-        SoundStyle Throw = new SoundStyle("FranciumCalamityWeapons/Audio/VoidScepterThrow") with { Volume = 0.75f, PitchVariance = 0.8f };
+        SoundStyle Throw = new SoundStyle("TalidCalamity/Audio/VoidScepterThrow") with { Volume = 0.75f, PitchVariance = 0.8f };
 
 
         public override void SetDefaults()
@@ -28,7 +29,7 @@ namespace FranciumCalamityWeapons.Content.Scepter
             Item.width = 148;
             Item.height = 132;
             Item.value = Item.sellPrice(gold: 2, silver: 50);
-            Item.rare = ItemRarityID.Pink;
+            Item.rare = ModContent.RarityType<CosmicPurple>();
             Item.useTime = 40;
             Item.useAnimation = 40;
             Item.useStyle = ItemUseStyleID.Shoot;

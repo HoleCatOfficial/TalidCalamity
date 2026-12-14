@@ -1,8 +1,8 @@
-using DestroyerTest.Content.Projectiles.ParentClasses;
+using Talid.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using Terraria.ID;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class VictideScepterThrown : ThrownScepter
     {

@@ -1,13 +1,13 @@
 ﻿using System;
 using CalamityMod.Buffs.DamageOverTime;
-using DestroyerTest.Common;
+using Talid.Common;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class ProximaCrescent : ModProjectile
     {

@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Magic.ThermalDysregulatorProjectiles
+namespace TalidCalamity.Content.Projectiles.Weapon.Magic.ThermalDysregulatorProjectiles
 {
 
     public class MagmaLaser : ModProjectile

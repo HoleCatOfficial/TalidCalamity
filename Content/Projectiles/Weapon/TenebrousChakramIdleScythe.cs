@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon
+namespace TalidCalamity.Content.Projectiles.Weapon
 {
     public class TenebrousChakramIdleScythe : ModProjectile
     {

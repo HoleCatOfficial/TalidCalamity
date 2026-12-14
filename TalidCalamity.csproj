@@ -10,8 +10,8 @@
 
 	<!-- References -->
 	<ItemGroup>
-		<Reference Include="DestroyerTest">
-			<HintPath>lib\DestroyerTest.dll</HintPath>
+		<Reference Include="Talid">
+			<HintPath>lib\Talid.dll</HintPath>
 		</Reference>
 		<Reference Include="OpusLib">
 			<HintPath>lib\OpusLib.dll</HintPath>
@@ -25,6 +25,9 @@
 		<Reference Include="BreadLibrary">
 			<HintPath>lib\BreadLibrary.dll</HintPath>
 		</Reference>
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Localization\en-US\" />
 	</ItemGroup>
 
 </Project>

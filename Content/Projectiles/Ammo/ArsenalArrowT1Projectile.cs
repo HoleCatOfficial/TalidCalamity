@@ -7,7 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Ammo
+namespace TalidCalamity.Content.Projectiles.Ammo
 {
     [AutoloadGlowmask()]
     public class ArsenalArrowT1Projectile : ModProjectile

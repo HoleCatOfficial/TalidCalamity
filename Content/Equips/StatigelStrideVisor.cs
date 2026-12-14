@@ -4,8 +4,8 @@ using CalamityMod.ExtraJumps;
 using CalamityMod.Items.Armor.Statigel;
 using CalamityMod.Items.Armor.Tarragon;
 using CalamityMod.Items.Materials;
-using DestroyerTest;
-using DestroyerTest.Common;
+using Talid;
+using Talid.Common;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -13,7 +13,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Equips
+namespace TalidCalamity.Content.Equips
 {
 
     [AutoloadEquip(EquipType.Head)]
@@ -41,7 +41,7 @@ namespace FranciumCalamityWeapons.Content.Equips
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = Language.GetTextValue("Mods.FranciumCalamityWeapons.Items.StatigelStrideVisor.SetBonus");
+            player.setBonus = Language.GetTextValue("Mods.TalidCalamity.Items.StatigelStrideVisor.SetBonus");
 
             player.GetJumpState<StatigelJump>().Enable();
             Player.jumpHeight += (int)(StatigelArmor.SetBonusJumpHeightPercentBoost * 15);

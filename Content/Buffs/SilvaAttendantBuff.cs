@@ -1,9 +1,9 @@
-using FranciumCalamityWeapons.Content.Equips;
-using FranciumCalamityWeapons.Content.Projectiles;
+using TalidCalamity.Content.Equips;
+using TalidCalamity.Content.Projectiles;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Buffs
+namespace TalidCalamity.Content.Buffs
 {
     public class SilvaAttendantBuff : ModBuff
     {

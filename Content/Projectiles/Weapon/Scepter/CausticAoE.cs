@@ -1,13 +1,13 @@
 using BreadLibrary.Core.Graphics.Particles;
 using CalamityMod.Buffs.StatDebuffs;
-using DestroyerTest.Content.Particles;
+using Talid.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Particles;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class CausticAoE : ModProjectile
     {

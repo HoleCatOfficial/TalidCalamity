@@ -1,7 +1,7 @@
 
 using CalamityMod.Dusts;
 using CalamityMod.Projectiles.Melee;
-using DestroyerTest.Common;
+using Talid.Common;
 using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -11,7 +11,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     [AutoloadGlowmask]
     public class BrimstoneScepterBomb : ModProjectile

@@ -1,5 +1,5 @@
 
-using DestroyerTest.Common;
+using Talid.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -8,7 +8,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles
+namespace TalidCalamity.Content.Projectiles
 {
     public class NecroTrail : ModProjectile
     {

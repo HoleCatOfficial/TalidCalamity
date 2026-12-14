@@ -2,7 +2,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Dusts
+namespace TalidCalamity.Content.Dusts
 {
     public class TintableSpark : ModDust
     {

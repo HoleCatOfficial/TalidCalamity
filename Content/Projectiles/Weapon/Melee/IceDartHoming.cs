@@ -3,11 +3,11 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee
+namespace TalidCalamity.Content.Projectiles.Weapon.Melee
 {
     public class IceDartHoming : ModProjectile
     {
-        public override string Texture => "FranciumCalamityWeapons/Content/Melee/NebulousIceDart";
+        public override string Texture => "TalidCalamity/Content/Melee/NebulousIceDart";
         // Store the target NPC using Projectile.ai[0]
         private NPC HomingTarget
         {

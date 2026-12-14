@@ -1,12 +1,13 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using FranciumCalamityWeapons.Common;
+using Talid.Common;
+using Talid.Content.Particles;
+using TalidCalamity.Common;
 
 using Microsoft.Xna.Framework;
 using Terraria.Graphics.Renderers;
+using OpusLib.Content.Helpers;
 
-namespace FranciumCalamityWeapons.Content.Particles.Orchestrated
+namespace TalidCalamity.Content.Particles.Orchestrated
 {
     public class DeuxiemeParticle : BaseParticle<DeuxiemeParticle>
     {
@@ -45,10 +46,10 @@ namespace FranciumCalamityWeapons.Content.Particles.Orchestrated
                 Left.PrepareSpark(position, new Vector2(-0.5f, 0), 0f, DTUtilsCalamity.DeuxiemeColor, 0.75f, false, 40, SparkDrawMode.Additive);
                 Right.PrepareSpark(position, new Vector2(0.5f, 0), 0f, DTUtilsCalamity.DeuxiemeColor, 0.75f, false, 40, SparkDrawMode.Additive);
 
-                UpLeft.PrepareSpark(position, new Vector2(-0.3f, -0.3f), 0f, DTColorUtils.Pastel(DTUtilsCalamity.DeuxiemeColor, 0.9f), 0.5f, false, 40, SparkDrawMode.Additive);
-                UpRight.PrepareSpark(position, new Vector2(0.3f, -0.3f), 0f, DTColorUtils.Pastel(DTUtilsCalamity.DeuxiemeColor, 0.9f), 0.5f, false, 40, SparkDrawMode.Additive);
-                DownLeft.PrepareSpark(position, new Vector2(-0.3f, 0.3f), 0f, DTColorUtils.Pastel(DTUtilsCalamity.DeuxiemeColor, 0.9f), 0.5f, false, 40, SparkDrawMode.Additive);
-                DownRight.PrepareSpark(position, new Vector2(0.3f, 0.3f), 0f, DTColorUtils.Pastel(DTUtilsCalamity.DeuxiemeColor, 0.9f), 0.5f, false, 40, SparkDrawMode.Additive);
+                UpLeft.PrepareSpark(position, new Vector2(-0.3f, -0.3f), 0f, OpusColorUtils.Pastel(DTUtilsCalamity.DeuxiemeColor, 0.9f), 0.5f, false, 40, SparkDrawMode.Additive);
+                UpRight.PrepareSpark(position, new Vector2(0.3f, -0.3f), 0f, OpusColorUtils.Pastel(DTUtilsCalamity.DeuxiemeColor, 0.9f), 0.5f, false, 40, SparkDrawMode.Additive);
+                DownLeft.PrepareSpark(position, new Vector2(-0.3f, 0.3f), 0f, OpusColorUtils.Pastel(DTUtilsCalamity.DeuxiemeColor, 0.9f), 0.5f, false, 40, SparkDrawMode.Additive);
+                DownRight.PrepareSpark(position, new Vector2(0.3f, 0.3f), 0f, OpusColorUtils.Pastel(DTUtilsCalamity.DeuxiemeColor, 0.9f), 0.5f, false, 40, SparkDrawMode.Additive);
 
                 ParticleEngine.BehindProjectiles.Add(Up);
                 ParticleEngine.BehindProjectiles.Add(Down);

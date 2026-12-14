@@ -2,11 +2,11 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Magic.ThermalDysregulatorProjectiles
+namespace TalidCalamity.Content.Projectiles.Weapon.Magic.ThermalDysregulatorProjectiles
 {
     public class HotWater : ModProjectile
     {
-        public override string Texture => "FranciumCalamityWeapons/Content/Particles/ParticleDrawEntity";
+        public override string Texture => "TalidCalamity/Content/Particles/ParticleDrawEntity";
         public override void SetStaticDefaults()
         {
 

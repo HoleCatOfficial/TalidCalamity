@@ -1,17 +1,22 @@
 using CalamityMod.Events;
 using CalamityMod.Tiles.Abyss;
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Projectiles.Boss.TenebrousConstruct;
-using FranciumCalamityWeapons.Content.Equips.AbyssalNeptuneSet;
-using FranciumCalamityWeapons.Content.Melee;
+using Talid.Content.Entities;
+using Talid.Content.MeleeWeapons;
+using Talid.Content.Projectiles.Boss.TenebrousConstruct;
+using TalidCalamity.Content.Equips.AbyssalNeptuneSet;
+using TalidCalamity.Content.Melee;
 using OpusLib.Content.Helpers;
 using Terraria.ModLoader;
+using Talid.Content.Scepter;
+using TalidCalamity.Content.Projectiles.Weapon.Scepter;
+using TalidCalamity.Content.Scepter;
+using Microsoft.Xna.Framework;
+using Terraria.Localization;
 
 
-namespace FranciumCalamityWeapons
+namespace TalidCalamity
 {
-    public class FranciumCalamityWeapons : Mod
+    public class TalidCalamity : Mod
     {
         public override void Load()
         {
@@ -48,6 +53,11 @@ namespace FranciumCalamityWeapons
                 ]
                 ));
             BossRushEvent.Bosses.Insert(44, new BossRushEvent.Boss(ModContent.NPCType<TenebrousConstruct>(), BossRushEvent.TimeChangeContext.None, permittedNPCs: [ModContent.NPCType<KillableChargeSpirit>()]));
+        }
+
+        public override void PostSetupContent()
+        {
+            ElementalScepter.Profiles.Add(new ElementalScepterProfile(this, ModContent.ProjectileType<BrimstoneFlamesShot>(), ModContent.ItemType<BrimstoneScepter>(), Color.Red, Language.GetText("Mods.TalidCalamity.Items.BrimstoneScepter.Profile")));
         }
 
         public override object Call(params object[] args)

@@ -2,7 +2,7 @@ using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using CalamityMod.Buffs.DamageOverTime;
 
-using DestroyerTest.Content.Particles;
+using Talid.Content.Particles;
 using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,7 +13,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Ammo
+namespace TalidCalamity.Content.Projectiles.Ammo
 {
     [AutoloadGlowmask()]
     public class ArsenalArrowT3Projectile : ModProjectile
@@ -56,7 +56,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Ammo
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
-            SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/PyreMineBlast") with { MaxInstances = 1, Volume = 0.35f, PitchVariance = 0.2f }, Projectile.position);
+            SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/PyreMineBlast") with { MaxInstances = 1, Volume = 0.35f, PitchVariance = 0.2f }, Projectile.position);
 
             Projectile.Resize(200, 200);
 

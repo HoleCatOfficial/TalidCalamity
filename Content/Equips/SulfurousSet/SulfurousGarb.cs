@@ -1,10 +1,10 @@
 using CalamityMod.Buffs.StatDebuffs;
-using DestroyerTest.Rarity.Scepter;
+using Talid.Rarity.Scepter;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Equips.SulfurousSet
+namespace TalidCalamity.Content.Equips.SulfurousSet
 {
     [AutoloadEquip(EquipType.Body)]
     public class SulfurousGarb : ModItem

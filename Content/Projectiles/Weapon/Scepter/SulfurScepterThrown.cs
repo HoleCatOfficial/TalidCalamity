@@ -1,11 +1,11 @@
 using CalamityMod.Buffs.StatDebuffs;
-using DestroyerTest.Content.Projectiles.ParentClasses;
+using Talid.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class SulfurScepterThrown : ThrownScepter
     {

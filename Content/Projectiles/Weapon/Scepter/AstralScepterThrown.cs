@@ -1,14 +1,14 @@
 ﻿using CalamityMod.Buffs.DamageOverTime;
 using CalamityMod.Dusts;
 using CalamityMod.Projectiles.Typeless;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class AstralScepterThrown : ThrownScepter
     {
@@ -23,6 +23,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            base.OnHitNPC(target, hit, damageDone);
             target.AddBuff(ModContent.BuffType<AstralInfectionDebuff>(), 300);
         }
 

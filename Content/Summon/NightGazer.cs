@@ -1,8 +1,8 @@
 ﻿using CalamityMod.Items.Materials;
 using CalamityMod.Items.Placeables.Abyss;
-using DestroyerTest.Rarity;
-using FranciumCalamityWeapons.Content.Buffs;
-using FranciumCalamityWeapons.Content.Projectiles.NightGazer;
+using Talid.Rarity;
+using TalidCalamity.Content.Buffs;
+using TalidCalamity.Content.Projectiles.NightGazer;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -10,7 +10,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Summon
+namespace TalidCalamity.Content.Summon
 {
     public class NightGazer : ModItem
     {
@@ -34,7 +34,7 @@ namespace FranciumCalamityWeapons.Content.Summon
             Item.useStyle = ItemUseStyleID.HoldUp;
             Item.value = 18000;
             Item.rare = ModContent.RarityType<VesperRarity>();
-            Item.UseSound = new SoundStyle("FranciumCalamityWeapons/Audio/NightGazerSummon");
+            Item.UseSound = new SoundStyle("TalidCalamity/Audio/NightGazerSummon");
 
             Item.noMelee = true;
             Item.DamageType = DamageClass.Summon;

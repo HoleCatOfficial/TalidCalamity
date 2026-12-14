@@ -1,8 +1,8 @@
 ﻿using System;
 using CalamityMod.Items.Materials;
 using CalamityMod.Items.Placeables.Ores;
-using DestroyerTest.Common;
-using FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter;
+using Talid.Common;
+using TalidCalamity.Content.Projectiles.Weapon.Scepter;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -11,7 +11,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Scepter
+namespace TalidCalamity.Content.Scepter
 {
     public class Proxima : ModItem
     {

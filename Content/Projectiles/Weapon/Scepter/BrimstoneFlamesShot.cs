@@ -1,21 +1,20 @@
 using CalamityMod.Buffs.DamageOverTime;
 using CalamityMod.Dusts;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using DestroyerTest.Content.Scepter;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
+using Talid.Content.Scepter;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
-    public class CursedShot : ElementalScepterShot
+    public class BrimstoneFlamesShot : ElementalScepterShot
     {
         public override string Texture => DTUtils.NoTexture;
         public override void SetStaticDefaults()
         {
             TrailType = 10;
-            ElementalScepter.ElementalScepterOptions.Add(Type);
         }
 
         public override void SetDefaults()

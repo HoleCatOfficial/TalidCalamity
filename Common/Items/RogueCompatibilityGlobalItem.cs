@@ -1,22 +1,22 @@
-using DestroyerTest.Content.Projectiles.Weapon.Rogue;
-using FranciumCalamityWeapons.Content.Projectiles.Weapon;
+using Talid.Content.Projectiles.Weapon.Thrower;
+using TalidCalamity.Content.Projectiles.Weapon;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Common.Items
+namespace TalidCalamity.Common.Items
 {
     public class RogueCompatibility : GlobalItem
     {
         public static bool CalamityLoaded => ModLoader.HasMod("CalamityMod");
-        public static bool DestroyerTestLoaded => ModLoader.HasMod("DestroyerTest");
+        public static bool TalidLoaded => ModLoader.HasMod("Talid");
 
         public override bool InstancePerEntity => true;
 
         public override void SetDefaults(Item entity)
         {
-            if (!CalamityLoaded || !DestroyerTestLoaded)
+            if (!CalamityLoaded || !TalidLoaded)
                 return;
 
 
@@ -64,7 +64,7 @@ namespace FranciumCalamityWeapons.Common.Items
 
         public override void OnSpawn(Projectile projectile, IEntitySource source)
         {
-            if (!RogueCompatibility.CalamityLoaded || !RogueCompatibility.DestroyerTestLoaded)
+            if (!RogueCompatibility.CalamityLoaded || !RogueCompatibility.TalidLoaded)
                 return;
 
         }

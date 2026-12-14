@@ -1,4 +1,4 @@
-using FranciumCalamityWeapons.Content.Buffs;
+using TalidCalamity.Content.Buffs;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -6,7 +6,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
+namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
     public class LifeEnergyCrystal : ModProjectile
     {
@@ -45,7 +45,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Scepter
                         {
                             if (Projectile.ai[0] < 4)
                             {
-                                SoundEngine.PlaySound(new SoundStyle("FranciumCalamityWeapons/Audio/VoidScepterHit") with { MaxInstances = 0, Pitch = Projectile.ai[1] });
+                                SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/VoidScepterHit") with { MaxInstances = 0, Pitch = Projectile.ai[1] });
                                 Projectile.ai[0]++;
                                 Projectile.ai[1] += 0.25f;
                                 Projectile.ai[2] = 20;

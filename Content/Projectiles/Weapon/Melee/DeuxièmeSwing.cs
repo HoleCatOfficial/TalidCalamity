@@ -1,11 +1,11 @@
 ﻿
 using BreadLibrary.Core.Graphics.Particles;
 using CalamityMod.Buffs.DamageOverTime;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using FranciumCalamityWeapons.Common;
-using FranciumCalamityWeapons.Content.Particles.Orchestrated;
+using Talid.Common;
+using Talid.Content.Particles;
+using Talid.Content.Projectiles.ParentClasses;
+using TalidCalamity.Common;
+using TalidCalamity.Content.Particles.Orchestrated;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -14,7 +14,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee
+namespace TalidCalamity.Content.Projectiles.Weapon.Melee
 {
     public class DeuxièmeSwing : BaseBroadswordProjectileFullSwing
     {
@@ -68,7 +68,7 @@ namespace FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee
                 ScreenShake.screenshakeMagnitude = 8;
                 ScreenShake.screenshakeTimer = 10;
                 //SoundEngine.PlaySound(DTAssetLib.EnergyWoosh with { PitchVariance = 0.4f });
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Impacts/MagicHit", 3) { PitchVariance = 0.1f, MaxInstances = 10 }, npc.Center);
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Impacts/MagicHit", 3) { PitchVariance = 0.1f, MaxInstances = 10 }, npc.Center);
                 for (int t = 0; t < 2; t++)
                 {
                     Projectile.NewProjectile(Projectile.GetSource_OnHit(npc), npc.Center, new Vector2(20f * splatterdir, 0).RotatedByRandom(0.1f), ModContent.ProjectileType<ColossusPhantom>(), (int)(Projectile.damage * 0.2f), 4, Projectile.owner);

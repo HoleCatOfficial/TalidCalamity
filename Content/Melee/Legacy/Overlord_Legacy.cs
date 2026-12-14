@@ -1,11 +1,12 @@
 
-using FranciumCalamityWeapons.Common.Rarities;
-using FranciumCalamityWeapons.Content.Projectiles.Weapon.Melee;
+using CalamityMod.Rarities;
+using TalidCalamity.Common.Rarities;
+using TalidCalamity.Content.Projectiles.Weapon.Melee;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FranciumCalamityWeapons.Content.Melee.Legacy
+namespace TalidCalamity.Content.Melee.Legacy
 {
     // ExampleCustomSwingSword is an example of a sword with a custom swing using a held projectile
     // This is great if you want to make melee weapons with complex swing behavior
@@ -19,7 +20,7 @@ namespace FranciumCalamityWeapons.Content.Melee.Legacy
             Item.width = 78;
             Item.height = 78;
             Item.value = Item.sellPrice(gold: 2, silver: 50);
-            Item.rare = ModContent.RarityType<NewCosmicRarity>();
+            Item.rare = ModContent.RarityType<CosmicPurple>();
 
 
             // Use Properties
@@ -50,7 +51,7 @@ namespace FranciumCalamityWeapons.Content.Melee.Legacy
 
         public override void AddRecipes()
         {
-            if (ModLoader.TryGetMod("CalamityMod", out Mod calamityMod) && ModLoader.TryGetMod("DestroyerTest", out Mod DestroyerTest))
+            if (ModLoader.TryGetMod("CalamityMod", out Mod calamityMod) && ModLoader.TryGetMod("Talid", out Mod Talid))
             {
                 if (calamityMod.TryFind("CosmiliteBar", out ModItem CB)
                     && calamityMod.TryFind("EndothermicEnergy", out ModItem EE)
