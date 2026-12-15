@@ -494,3 +494,8 @@ BrimstoneScroll: {
 	DisplayName: Brimstone Scroll
 	Tooltip: Thrown scepters create three Brimstone Sigils on hit that fire a barrage of brimstone darts at enemies.
 }
+
+Grandiosity: {
+	DisplayName: Grandiosity
+	Tooltip: ""
+}

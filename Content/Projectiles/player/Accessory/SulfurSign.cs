@@ -27,9 +27,10 @@ namespace TalidCalamity.Content.Projectiles.player.Accessory
             Projectile.height = 32;
             Projectile.friendly = true;
             Projectile.penetrate = -1;
-            Projectile.timeLeft = 120;
+            Projectile.timeLeft = 180;
             Projectile.tileCollide = false;
             Projectile.scale = 2;
+            Projectile.Opacity = 0f;
         }
 
         public override bool? CanHitNPC(NPC target)
@@ -61,27 +62,35 @@ namespace TalidCalamity.Content.Projectiles.player.Accessory
 
             Projectile.velocity *= 0.94f;
 
+            if (Projectile.timeLeft < 60)
+            {
+                Projectile.Opacity -= 0.02f;
+            }
+
             if (Projectile.ai[1] < 60)
             {
-                Projectile.Opacity -= 0.01f;
+                Projectile.Opacity += 0.02f;
             }
             else
             {
-                if (Projectile.ai[1] == 61)
+                if (Projectile.ai[1] < 120)
                 {
-                    BloomRingSharp ring = new();
-                    ring.Prepare(Projectile.Center, Vector2.Zero, Color.Red, 0.05f, 0.005f, 0.5f, BlendState.Additive);
-                    ParticleEngine.Particles.Add(ring);
-                }
-                if (Projectile.ai[1] % 6 == 0)
-                {
-                    SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/MagmaLaserShoot") with { PitchVariance = 0.5f }, Projectile.Center);
+                    if (Projectile.ai[1] == 61)
+                    {
+                        BloomRingSharp ring = new();
+                        ring.Prepare(Projectile.Center, Vector2.Zero, Color.Red, 0.05f, 0.005f, 0.5f, BlendState.Additive);
+                        ParticleEngine.Particles.Add(ring);
+                    }
+                    if (Projectile.ai[1] % 6 == 0)
+                    {
+                        SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/MagmaLaserShoot") with { PitchVariance = 0.5f }, Projectile.Center);
 
-                    Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, Pointing.RotatedByRandom(1f) * 14f, ModContent.ProjectileType<BrimstoneScrollShot>(), Projectile.damage, 6, Projectile.owner);
+                        Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, Pointing.RotatedByRandom(1f) * 14f, ModContent.ProjectileType<BrimstoneScrollShot>(), Projectile.damage, 6, Projectile.owner);
 
-                    BloomRingSharp ring = new();
-                    ring.Prepare(Projectile.Center, Vector2.Zero, Color.Red, 0.05f, 0.001f, 0.2f, BlendState.Additive);
-                    ParticleEngine.Particles.Add(ring);
+                        BloomRingSharp ring = new();
+                        ring.Prepare(Projectile.Center, Vector2.Zero, Color.Red, 0.05f, 0.001f, 0.2f, BlendState.Additive);
+                        ParticleEngine.Particles.Add(ring);
+                    }
                 }
             }
         }

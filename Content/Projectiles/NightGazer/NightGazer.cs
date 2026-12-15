@@ -183,10 +183,10 @@ namespace TalidCalamity.Content.Projectiles.NightGazer
 
 
 
-            TentacleBegin[0] = AdjBottom + (new Vector2(OuterOffsetL, -6).RotatedBy(Projectile.rotation));
-            TentacleBegin[1] = AdjBottom + (new Vector2(InnerOffsetL, -6).RotatedBy(Projectile.rotation));
-            TentacleBegin[2] = AdjBottom + (new Vector2(InnerOffsetR, -6).RotatedBy(Projectile.rotation));
-            TentacleBegin[3] = AdjBottom + (new Vector2(OuterOffsetR, -6).RotatedBy(Projectile.rotation));
+            TentacleBegin[0] = AdjBottom + (new Vector2(OuterOffsetL, -8).RotatedBy(Projectile.rotation));
+            TentacleBegin[1] = AdjBottom + (new Vector2(InnerOffsetL, -8).RotatedBy(Projectile.rotation));
+            TentacleBegin[2] = AdjBottom + (new Vector2(InnerOffsetR, -8).RotatedBy(Projectile.rotation));
+            TentacleBegin[3] = AdjBottom + (new Vector2(OuterOffsetR, -8).RotatedBy(Projectile.rotation));
 
 
             Lighting.AddLight(Projectile.Center, Opus.Sine(Color.White, Color.LightCyan).ToVector3());

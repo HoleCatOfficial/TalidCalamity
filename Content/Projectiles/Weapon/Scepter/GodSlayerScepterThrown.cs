@@ -9,17 +9,13 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Talid.Content.Projectiles.ParentClasses;
 
 namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 {
-    public class GodSlayerScepterThrown : ModProjectile
+    public class GodSlayerScepterThrown : ThrownScepter
     {
-        public Color ThemeColor { get; set; }
-        public int WidthDim { get; set; }
-        public int HeightDim { get; set; }
-        public int DustType { get; set; }
-        public int soundCooldown = 0;
-        public bool returning = false;
+  
         public Color CosmicBlue = new Color(38, 148, 237);
         public Color CosmicPink = new Color(217, 46, 223);
         public override void SetDefaults()
@@ -28,24 +24,13 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
             WidthDim = 84;
             HeightDim = 84;
             DustType = ModContent.DustType<CosmiliteBarDust>();
-
-            Projectile.width = WidthDim;
-            Projectile.height = HeightDim;
-            Projectile.friendly = true;
-            Projectile.penetrate = -1;
-            Projectile.light = 0.5f;
-            Projectile.ignoreWater = true;
-            Projectile.timeLeft = 600;
-            Projectile.DamageType = ModContent.GetInstance<ScepterClass>();
-            Projectile.tileCollide = false;
-            Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 20;
         }
 
 
         SoundStyle Rot = new SoundStyle("Talid/Assets/Audio/SwordSounds/MagicSwing", 3) with { Volume = 0.75f, PitchVariance = 0.8f, MaxInstances = 0 };
         public override void AI()
         {
+            base.AI();
             Player player = Main.player[Projectile.owner];
             Projectile.rotation += 0.8f * Projectile.direction;
 
@@ -83,71 +68,18 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
                 Projectile.ai[2]--;
             }
 
-            if (player.controlUseTile && !returning)
-            {
-                Projectile.timeLeft = 600;
-                Vector2 toMouse = Main.MouseWorld - Projectile.Center;
-                if (toMouse.Length() > 48f)
-                {
-                    toMouse.Normalize();
-                    toMouse *= 1f; // acceleration speed
+      
 
-                    Projectile.SmoothMoveToPoint(Main.MouseWorld, 24f * player.ScepterClass().ThrowSpeedModifier, 150);
-                }
-                else
-                {
-                    Vector2 direction = Main.MouseWorld - Projectile.Center;
-                    Projectile.velocity = direction * 0.8f; // or direction * some small factor
-                }
-            }
-
-            if (!player.controlUseTile)
-            {
-                returning = true;
-            }
-
-            if (returning)
-            {
-                ArmCatchAnimate(player);
-
-                Projectile.SmoothMoveToPoint(player.MountedCenter, 24f * player.ScepterClass().ThrowSpeedModifier, 150);
-
-                if (Projectile.Distance(player.Center) < 8) // 8 pixels radius
-                {
-                    Projectile.Kill();
-                }
-            }
+    
         }
 
-        public void ArmCatchAnimate(Player player)
-        {
-            // Calculate the direction vector from the player to the projectile
-            Vector2 directionToProjectile = Projectile.Center - player.Center;
-
-            // Normalize the direction vector to get a unit vector
-            directionToProjectile.Normalize();
-
-            // Calculate the angle between the player's direction and the direction to the projectile
-            float angleDifference = MathHelper.WrapAngle(directionToProjectile.ToRotation() - player.direction * MathHelper.PiOver2);
-
-            // Adjust arm rotation based on the player's facing direction
-            if (player.direction == 1)
-            {
-                // Player is facing right, so we use the angle difference as is
-                player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, angleDifference);
-            }
-            else if (player.direction == -1)
-            {
-                // Player is facing left, so flip the angle by pi (180 degrees) to reach the opposite direction
-                player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, angleDifference + MathHelper.Pi);
-            }
-        }
-
+     
 
         SoundStyle Hit = new SoundStyle("TalidCalamity/Audio/VoidScepterHit") with { Volume = 0.75f, PitchVariance = 0.8f };
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            base.OnHitNPC(target, hit, damageDone);
             if (Projectile.ai[2] <= 0)
             {
                 SoundEngine.PlaySound(Hit, target.Center);

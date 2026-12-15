@@ -2,9 +2,13 @@ using System;
 using CalamityMod.Items.Materials;
 using CalamityMod.Rarities;
 using CalamityMod.Tiles.Furniture.CraftingStations;
-using Talid.Common;
-using TalidCalamity.Content.Projectiles.Weapon.Scepter;
 using Microsoft.Xna.Framework;
+using OpusLib;
+using Talid.Common;
+using Talid.Content.Scepter;
+using Talid.Rarity.Scepter;
+using TalidCalamity.Content.Projectiles;
+using TalidCalamity.Content.Projectiles.Weapon.Scepter;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -13,147 +17,71 @@ using Terraria.ModLoader;
 
 namespace TalidCalamity.Content.Scepter
 {
-    public class GodSlayerScepter : ModItem
+    public class GodSlayerScepter : ScepterItem
     {
-        public override void SetStaticDefaults()
-        {
-            Item.staff[Type] = true;
-        }
-        //Weapon Properties
+     
 
         SoundStyle Throw = new SoundStyle("TalidCalamity/Audio/VoidScepterThrow") with { Volume = 0.75f, PitchVariance = 0.8f };
 
+        public override int Width => 84;
+
+        public override int Height => 84;
+
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
+            Opus.ItemChannel_RightChannel_LeftNot.Add(Type);
+        }
 
         public override void SetDefaults()
         {
-            Item.width = 148;
-            Item.height = 132;
-            Item.value = Item.sellPrice(gold: 2, silver: 50);
-            Item.rare = ModContent.RarityType<CosmicPurple>();
-            Item.useTime = 40;
-            Item.useAnimation = 40;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.knockBack = 0;  // The knockback of your sword, this is dynamically adjusted in the projectile code.
-            Item.autoReuse = true; // This determines whether the weapon has autoswing
+            base.SetDefaults();
+            ShootDMG = 200;
+            ShootCrit = 4;
+            ThrowCrit = 14;
+            KB = 6;
+            AdditiveValue = Item.sellPrice(silver: 80);
+            Rarity = ModContent.RarityType<IncarnadineRarity>();
+            ShootID = ModContent.ProjectileType<BrimstoneShot>();
+            ThrowID = ModContent.ProjectileType<GodSlayerScepterThrown>();
 
-            Item.crit = 19; // The critical strike chance the weapon has. The player, by default, has a 4% critical strike chance.ion
-            Item.shoot = ModContent.ProjectileType<GodSlayerScepterHoldout>(); // The sword as a projectile
-            Item.shootSpeed = 12f;
-            Item.noUseGraphic = true; // The sword is actually a "projectile", so the item should not be visible when used
-            Item.damage = 435; // The damage of your sword, this is dynamically adjusted in the projectile code.
-            Item.DamageType = ModContent.GetInstance<ScepterClass>();
+            ShootSound = new SoundStyle("TalidCalamity/Audio/CosmicStarSpawn") with { MaxInstances = 0, PitchVariance = 0.3f, Pitch = 0.5f };
+        }
+
+        public override void ShootDefaults()
+        {
+            base.ShootDefaults();
+
+            Item.channel = false;
+            Item.useTime = 10;
+            Item.useAnimation = 10;
+        }
+
+        public override void ThrowDefaults()
+        {
+            base.ThrowDefaults();
+
             Item.channel = true;
-            Item.UseSound = null;
         }
 
-
-        public override bool AltFunctionUse(Player player)
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            return true;
-        }
+            base.ModifyShootStats(player, ref position, ref velocity, ref type, ref damage, ref knockback);
 
-        public override bool CanUseItem(Player player)
-        {
-            // THROW AI
-            if (player.altFunctionUse == 2)
+            velocity = velocity.RotatedByRandom(0.6f) * Main.rand.NextFloat(0.6f, 1f);
+
+            if (player.altFunctionUse != 2)
             {
-                Item.useStyle = ItemUseStyleID.Shoot; // Change to the desired use style
-                Item.useTime = 60; // Adjust as needed
-                Item.autoReuse = false;
-                Item.useAnimation = 60; // Adjust as needed
-                Item.shoot = ModContent.ProjectileType<GodSlayerScepterThrown>(); // The projectile is what makes a shortsword work
-                Item.shootSpeed = 25.0f; // This value bleeds into the behavior of the projectile as velocity, keep that in mind when tweaking values
-                Item.noUseGraphic = true; // The sword is actually a "projectile", so the item should not be visible when used
-                Item.noMelee = false; // The projectile will do the damage and not the item
-                Item.UseSound = Throw;
-                Item.crit = 19;
-                Item.damage = 435; // The damage of your sword, this is dynamically adjusted in the projectile code.
-                Item.DamageType = ModContent.GetInstance<ScepterClass>();
-                Item.channel = true;
-            }
-            // SHOOT AI
-            else
-            {
-                Item.width = 148;
-                Item.height = 132;
-                Item.value = Item.sellPrice(gold: 2, silver: 50);
-                Item.rare = ItemRarityID.Pink;
-                Item.useTime = 40;
-                Item.useAnimation = 40;
-                Item.useStyle = ItemUseStyleID.Shoot;
-                Item.knockBack = 0;  // The knockback of your sword, this is dynamically adjusted in the projectile code.
-                Item.autoReuse = true; // This determines whether the weapon has autoswing
-                Item.crit = 19; // The critical strike chance the weapon has. The player, by default, has a 4% critical strike chance.ion
-                Item.shoot = ModContent.ProjectileType<GodSlayerScepterHoldout>(); // The sword as a projectile
-                Item.shootSpeed = 0.01f;
-                Item.noUseGraphic = true; // The sword is actually a "projectile", so the item should not be visible when used
-                Item.damage = 435; // The damage of your sword, this is dynamically adjusted in the projectile code.
-                Item.DamageType = ModContent.GetInstance<ScepterClass>();
-                Item.channel = true;
-                Item.UseSound = null;
-            }
-
-
-            return player.ownedProjectileCounts[Item.shoot] < 1;
-        }
-
-
-        public override void UseItemFrame(Player player)
-        {
-            if (player.altFunctionUse == 2) // Throwing mode
-            {
-                float animationSpeed = 8.0f; // You can modify this to change the animation speed.
-
-                // Calculate the progress, but limit it to a max of 1.0
-                float progress = ((player.itemAnimationMax - player.itemAnimation) / (float)player.itemAnimationMax);
-                progress = Math.Min(progress * animationSpeed, 1.0f); // Clamps progress to a max of 1
-
-                // Start angle at 180 degrees (upwards)
-                float startAngle = MathHelper.ToRadians(180f);
-
-                // Declare endAngle here to ensure it's accessible outside of the if blocks
-                float endAngle;
-
-                // Set the end angle based on player direction
-                if (player.direction == 1)
-                {
-                    endAngle = MathHelper.ToRadians(270f); // Right side, end angle 270
-                }
-                else if (player.direction == -1)
-                {
-                    endAngle = MathHelper.ToRadians(90f); // Left side, end angle 90
-                }
-                else
-                {
-                    endAngle = startAngle; // Default case (shouldn't happen unless player.direction is unexpected)
-                }
-
-                float armRotation = MathHelper.Lerp(startAngle, endAngle, progress);
-
-                if (progress == 1.0f)
-                {
-                    armRotation = endAngle;
-                }
-
-                player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, armRotation);
+                type = Main.rand.NextBool() ? ModContent.ProjectileType<CosmicStarBlue>() : ModContent.ProjectileType<CosmicStarPink>();
             }
         }
 
-        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
-        {
-            if (player.ownedProjectileCounts[type] < 1)
-            {
-                Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI);
-            }
-            return false; // Prevents vanilla from auto-firing
-        }
         public override void AddRecipes()
         {
-
             CreateRecipe()
             .AddIngredient<DarkPlasma>(8)
-            .AddIngredient<EndothermicEnergy>(22)
-            .AddIngredient<AscendantSpiritEssence>(14)
             .AddIngredient<CosmiliteBar>(14)
             .AddTile<CosmicAnvil>()
             .Register();
