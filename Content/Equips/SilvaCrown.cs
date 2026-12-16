@@ -87,30 +87,21 @@ namespace TalidCalamity.Content.Equips
             Active = false;
         }
 
+        public int counter;
+        public bool Offsense = false;
         public override void PostUpdateEquips()
         {
             if (Active)
             {
-                if (Cooldown > 0)
+                if (Player.controlUseItem && !Player.CCed && Player.HeldItem.damage > 1 && Player.HeldItem.DamageType.CountsAsClass<ScepterClass>())
                 {
-                    Cooldown--;
+                    Offsense = true;
+                    counter++;
                 }
-
-                if (Cooldown == 1)
+                else
                 {
-
-                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Corpse/TeleportSetPosition") with { PitchVariance = 0.5f }, Player.Center);
-                }
-
-                if (Cooldown == 1199)
-                {
-                    TrySpawnProjectilesFromAttendant = false;
-                }
-
-                if (TalidMod.ArmorSetBonusHotKey.JustPressed && Cooldown <= 0 && !TrySpawnProjectilesFromAttendant)
-                {
-                    TrySpawnProjectilesFromAttendant = true;
-                    Cooldown = 1200;
+                    counter = 0;
+                    Offsense = false;
                 }
             }
         }

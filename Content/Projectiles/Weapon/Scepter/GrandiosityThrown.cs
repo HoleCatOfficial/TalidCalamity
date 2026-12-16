@@ -25,6 +25,8 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
         {
             base.OnHitNPC(target, hit, damageDone);
 
+
+            Projectile.NewProjectile(Projectile.GetSource_OnHit(target), target.Center, Projectile.velocity.SafeNormalize(Vector2.UnitX) * 10f, ModContent.ProjectileType<GrandiosityOrb>(), Projectile.damage, 4, Projectile.owner, target.whoAmI);
         }
 
         public override void OnReturn()

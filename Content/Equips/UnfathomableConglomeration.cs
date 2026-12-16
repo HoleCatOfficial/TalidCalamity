@@ -25,6 +25,7 @@ namespace TalidCalamity.Content.Equips
 {
     public class UnfathomableConglomeration : ModItem
     {
+        
         public override void SetStaticDefaults()
         {
             ItemID.Sets.ItemNoGravity[Item.type] = true;

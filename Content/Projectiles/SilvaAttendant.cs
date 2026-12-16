@@ -19,7 +19,7 @@ namespace TalidCalamity.Content.Projectiles
         {
             Projectile.width = 38;
             Projectile.height = 24;
-            Projectile.aiStyle = -1;
+            Projectile.aiStyle = ProjAIStyleID.FloatInFrontPet;
             Projectile.friendly = true;
             Projectile.hostile = false;
             Projectile.penetrate = -1;
@@ -31,7 +31,6 @@ namespace TalidCalamity.Content.Projectiles
 
         private void AnimateProjectile()
         {
-            // Loop through the frames, assuming each frame lasts 5 ticks
             if (++Projectile.frameCounter >= 5)
             {
                 Projectile.frameCounter = 0;
@@ -52,22 +51,22 @@ namespace TalidCalamity.Content.Projectiles
                 Projectile.timeLeft = 60;
             }
 
+            
             if (player.TryGetModPlayer<SilvaCrownPlayer>(out var Crown))
             {
-                if (Crown.Active && Crown.TrySpawnProjectilesFromAttendant)
+                if (Crown.Active && Crown.counter % 90 == 0 && Crown.counter > 0)
                 {
                     SoundEngine.PlaySound(SoundID.Item160 with { Pitch = 0.6f }, Projectile.Center);
-                    //Opus.NewParticleFloatAI(PRTLoader.GetParticleID<BloomRingSharp>(), Projectile.Center, Vector2.Zero, new Color(67, 122, 102), 0.01f, 0.75f);
-
 
                     Opus.RingSpreadProjectile(ModContent.ProjectileType<SilvaHeart>(), 3, Projectile.Center, 30, 100, 16, 3, offset: Main.rand.NextFloat(MathHelper.TwoPi));
                 }
-            }
 
-            if (Main.rand.NextBool(120))
-            {
-                Projectile.velocity += new Vector2(Main.rand.NextFloat(-2f, 2f), Main.rand.NextFloat(-2f, 2f));
+                if (!Crown.Offsense)
+                {
+                    player.endurance += 0.1f;
+                }
             }
+            
 
             Vector2 playerPos = player.Center;
             Vector2 direction = playerPos - Projectile.Center;

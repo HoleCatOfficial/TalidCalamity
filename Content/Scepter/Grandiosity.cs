@@ -36,7 +36,7 @@ namespace TalidCalamity.Content.Scepter
         public override void SetDefaults()
         {
             base.SetDefaults();
-            ShootDMG = 500;
+            ShootDMG = 670;
             ShootCrit = 4;
             ThrowCrit = 14;
             KB = 6;

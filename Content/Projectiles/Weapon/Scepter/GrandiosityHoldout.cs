@@ -1,6 +1,9 @@
 ﻿using System;
+using BreadLibrary.Core.Graphics.Particles;
+using BreadLibrary.Core.ScreenShake;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using OpusLib.Content.Particles;
 using ReLogic.Utilities;
 using Talid.Common;
 using TalidCalamity.Content.Scepter;
@@ -77,7 +80,7 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
         public override void AI()
         {
             ShootPos = Projectile.Center - new Vector2(Projectile.Size.Length() / 2).RotatedBy(Projectile.rotation + MathHelper.PiOver2);
-
+            MaxCharge = (int)(100 * Owner.GetTotalAttackSpeed<ScepterClass>());
 
             if (Owner.HeldItem.type == ModContent.ItemType<Grandiosity>() && Owner.controlUseItem)
             {
@@ -90,12 +93,13 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
                     {
                         soundInstance.Position = Projectile.Center;
                         soundInstance.Pitch = MathHelper.Lerp(-0.7f, 1.8f, Normalized);
+                        soundInstance.Volume = MathHelper.Lerp(0f, 0.5f, Normalized);
                         return tracker.IsActiveAndInGame();
                     });
                 }
                 else
                 {
-                    activeSound.Volume = MathHelper.Lerp(0f, 1f, Normalized);
+                    activeSound.Volume = MathHelper.Lerp(0f, 0.5f, Normalized);
                     activeSound.Position = Projectile.Center;
                     activeSound.Pitch = MathHelper.Lerp(-0.4f, 0f, Normalized);
                 }
@@ -109,6 +113,11 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
                 Dust dust2 = Dust.NewDustPerfect(Outer2, DustID.Electric, Outer2.DirectionTo(ShootPos) * 5, 100, Scale: 1.1f);
                 dust2.noGravity = true;
 
+                if (DTConfig.instance.ScreenshakeEffects)
+                {
+                    ScreenShakeSystem.ShakeAt(Projectile.Center, MathHelper.Lerp(0.1f, 1f, Normalized), 10, frequency: 0.5f);
+                }
+
                 if (Charge < MaxCharge)
                 {
                     Charge++;
@@ -118,6 +127,10 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
                 {
                     if (!MarkFullCharge)
                     {
+                        BloomRingSharp ring = new();
+                        ring.Prepare(ShootPos, Vector2.Zero, Color.DeepSkyBlue, 0.05f, 0.005f, 0.3f, BlendState.Additive);
+                        ParticleEngine.Particles.Add(ring);
+
                         SoundEngine.PlaySound(DTAssetLib.Impacts.EnergyBounce, Projectile.Center);
                         MarkFullCharge = true;
                     }
@@ -128,11 +141,27 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
             {
                 if (Charge > 0)
                 {
-                    int Damage = (int)MathHelper.Lerp(Projectile.damage * 0.4f, Projectile.damage, Normalized);
+                    int Damage = (int)MathHelper.Lerp(Projectile.damage * 0.4f, Projectile.damage * 2, Normalized);
                     float VelocityMultiplier = MathHelper.Lerp(1f, 2f, Normalized);
 
+                    if (Charge >= MaxCharge && DTConfig.instance.ScreenshakeEffects)
+                    {
+                        ScreenShakeSystem.ShakeAt(Projectile.Center, 20f, 90, frequency: 0.5f);
+
+
+                        BloomRingSharp ring = new();
+                        ring.Prepare(Projectile.Center, Vector2.Zero, Color.DeepSkyBlue, 0.05f, 0.005f, 0.9f, BlendState.Additive);
+                        ParticleEngine.Particles.Add(ring);
+
+                        if (!DTConfig.instance.PhotosensitivityMode)
+                        {
+                            Lighting.AddLight(Projectile.Center, Color.DeepSkyBlue.ToVector3() * 2f);
+                            SunlightModification.Pulse(0.9f, Color.White, 1f);
+                        }
+                    }
+
                     SoundEngine.PlaySound(SoundID.DeerclopsIceAttack with { PitchVariance = 0.3f, MaxInstances = 0, Volume = 2 }, Projectile.Center);
-                    SoundEngine.PlaySound(SoundID.Thunder with { PitchVariance = 0.3f, MaxInstances = 0 }, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.Thunder with { PitchVariance = 0.3f, MaxInstances = 0, Variants = new ReadOnlySpan<int>([0]) }, Projectile.Center);
 
                     for (int i = 0; i < 12; i++)
                     {
@@ -143,7 +172,14 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
                         dust2.noGravity = true;
                     }
                     Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, Projectile.Center.DirectionTo(Main.MouseWorld) * 17f * VelocityMultiplier, ModContent.ProjectileType<GrandTrident>(), Damage, 5, Projectile.owner);
-                
+
+
+                    
+
+                    if (DTConfig.instance.WeaponKickback)
+                    {
+                        Owner.velocity += Projectile.Center.DirectionTo(Main.MouseWorld) * -7f * VelocityMultiplier;
+                    }
                 }
 
                 Projectile.Kill();

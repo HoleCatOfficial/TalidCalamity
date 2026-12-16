@@ -27,7 +27,7 @@ namespace TalidCalamity.Content.Equips.NecroplasmSet
 
         public override void UpdateEquip(Player player)
         {
-
+            player.GetDamage<ScepterClass>() += 0.25f;
         }
 
         public override void AddRecipes()

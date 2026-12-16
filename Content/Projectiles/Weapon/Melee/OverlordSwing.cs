@@ -12,6 +12,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using BreadLibrary.Core.ScreenShake;
 
 namespace TalidCalamity.Content.Projectiles.Weapon.Melee
 {
@@ -27,12 +28,10 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Melee
             UsesDefaultSweepFX = true;
             SweepColor = DTUtilsCalamity.GodSlayerInfernoGradient(SlashProgress);
             SweepHighlightColor = DTUtilsCalamity.GodSlayerInfernoGradient(SlashProgress);
-            SwingSpeed = 0.16f;
+            SwingSpeed = 0.09f;
             WaitTimeMultiplier = 1.7f;
-            SweepScale = 2.1f;
+            SweepScale = 3.3f;
             Projectile.extraUpdates = 3;
-
-            ScaleMult = 1.6f;
             Glowmask = ModContent.Request<Texture2D>(Texture);
 
         }
@@ -89,14 +88,14 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Melee
         }
 
         float PitchAMT = -0.7f;
-        public override SoundStyle Swing => new SoundStyle("TalidCalamity/Audio/OverlordSwing") with { PitchVariance = 0.6f };
+        public override SoundStyle Swing => new SoundStyle("TalidCalamity/Audio/OverlordSwing") with { PitchVariance = 0.3f, Pitch = -0.7f };
 
         public override void HitNPCEffects(NPC npc, NPC.HitInfo hit, int damageDone)
         {
             Color Blue = new Color(38, 148, 237);
             Color Pink = new Color(217, 46, 223);
 
-            SoundEngine.PlaySound(DTAssetLib.Impacts.MagicHit with { PitchVariance = 0.2f, Pitch = PitchAMT, Volume = 0.5f });
+            //SoundEngine.PlaySound(DTAssetLib.Impacts.MagicHit with { PitchVariance = 0.2f, Pitch = PitchAMT, Volume = 0.5f });
             SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/CosmicStarSpawn") with { Pitch = PitchAMT, Volume = 1.5f });
             SoundEngine.PlaySound(new SoundStyle("TalidCalamity/Audio/CalamityBell") with { Pitch = PitchAMT, Volume = 3.0f });
 
@@ -142,8 +141,7 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Melee
                     Projectile.owner
                 );
 
-                Owner.GetModPlayer<ScreenshakePlayer>().screenshakeMagnitude = 10;
-                Owner.GetModPlayer<ScreenshakePlayer>().screenshakeTimer = 120;
+                ScreenShakeSystem.ShakeAt(npc.Center, 20f, 180);
             }
             else
             {
@@ -154,8 +152,7 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Melee
                 }
 
                 DTUtils.InfectedScepter_RingSpreadProjectileAlternating(ModContent.ProjectileType<CosmicStarPink>(), ModContent.ProjectileType<CosmicStarBlue>(), 4, npc.Center, 20, Projectile.damage / 8, 10, 10, RandomOffset: true);
-                Owner.GetModPlayer<ScreenshakePlayer>().screenshakeMagnitude = 4;
-                Owner.GetModPlayer<ScreenshakePlayer>().screenshakeTimer = 30;
+                ScreenShakeSystem.ShakeAt(npc.Center, 5f, 90, frequency: 0.6f);
             }
 
         }

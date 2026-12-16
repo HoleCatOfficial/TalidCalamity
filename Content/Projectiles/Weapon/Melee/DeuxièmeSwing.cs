@@ -26,9 +26,9 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Melee
             UsesDefaultSweepFX = true;
             SweepColor = DTUtilsCalamity.DeuxiemeColor;
             SweepHighlightColor = DTUtilsCalamity.DeuxiemeColor;
-            SweepScale = 1.9f;
-
-            ScaleMult = 1.7f;
+            WaitTimeMultiplier = 1.7f;
+            SwingSpeed = 0.11f;
+            SweepScale = 3f;
 
 
             Glowmask = ModContent.Request<Texture2D>($"{Texture}_Glow");

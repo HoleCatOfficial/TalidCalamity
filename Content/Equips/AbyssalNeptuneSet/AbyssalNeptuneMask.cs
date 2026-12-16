@@ -52,7 +52,7 @@ namespace TalidCalamity.Content.Equips.AbyssalNeptuneSet
 
         public override void UpdateEquip(Player player)
         {
-            player.Calamity().abyssBreathCD--;
+            player.GetDamage<ScepterClass>() += 0.16f;
         }
 
         public override void ArmorSetShadows(Player player)

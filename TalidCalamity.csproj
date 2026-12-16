@@ -27,6 +27,7 @@
 		</Reference>
 	</ItemGroup>
 	<ItemGroup>
+	  <Folder Include="Content\Projectiles\player\ArmorSet\" />
 	  <Folder Include="Localization\en-US\" />
 	</ItemGroup>
 

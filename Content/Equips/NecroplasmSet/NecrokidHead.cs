@@ -17,6 +17,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using CalamityMod.Items.Placeables.Ores;
 
 namespace TalidCalamity.Content.Equips.NecroplasmSet
 {
@@ -68,8 +69,8 @@ namespace TalidCalamity.Content.Equips.NecroplasmSet
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<Necroplasm>(20)
-                .AddIngredient<CounterScarf>()
+                .AddIngredient<Necroplasm>(22)
+                .AddIngredient<ExodiumCluster>(10)
                 .AddIngredient<ReaperTooth>(1)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

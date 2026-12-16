@@ -142,6 +142,7 @@ namespace TalidCalamity.Content.Projectiles.player.Accessory
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(ModContent.BuffType<BrimstoneFlames>(), 180);
+            target.immune[Projectile.owner] = 0;
         }
     }
 }

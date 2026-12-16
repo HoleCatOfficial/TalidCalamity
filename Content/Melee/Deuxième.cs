@@ -39,16 +39,5 @@ namespace TalidCalamity.Content.Melee
         {
             return true;
         }
-
-        public override void AddRecipes()
-        {
-
-            CreateRecipe()
-            .AddIngredient<Colossus>(8)
-            .AddIngredient<AuricBar>(4)
-            .AddIngredient<AscendantSpiritEssence>(10)
-            .AddTile<CosmicAnvil>()
-            .Register();
-        }
     }
 }

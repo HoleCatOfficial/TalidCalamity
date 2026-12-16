@@ -1,4 +1,5 @@
 using CalamityMod.Buffs.StatDebuffs;
+using Talid.Common;
 using Talid.Rarity.Scepter;
 using Terraria;
 using Terraria.ID;
@@ -40,7 +41,8 @@ namespace TalidCalamity.Content.Equips.SulfurousSet
 
         public override void UpdateEquip(Player player)
         {
-
+            player.GetModPlayer<SulfurousGarbThorns>().Active = true;
+            player.GetDamage<ScepterClass>() += 0.09f;
         }
     }
 

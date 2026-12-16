@@ -30,7 +30,7 @@ namespace TalidCalamity.Content.Equips
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetDamage(ModContent.GetInstance<ScepterClass>()) += 0.65f;
+            player.GetDamage(ModContent.GetInstance<ScepterClass>()) += 0.5f;
             player.GetCritChance<ScepterClass>() += 12;
         }
     }

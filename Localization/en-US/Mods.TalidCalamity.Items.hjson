@@ -236,23 +236,9 @@ Supremacy: {
 		'''
 }
 
-ExarchicEnforcer: {
-	Tooltip: ""
-	DisplayName: Exarchic Enforcer
-}
-
 SulfurScepter: {
 	DisplayName: Sulfur Scepter
 	Tooltip: Shoots volleys of caustic blobs.
-}
-
-Weapons: {
-	Melee: {
-		ELResprite: {
-			DisplayName: You should not have this item.
-			Tooltip: ""
-		}
-	}
 }
 
 GodSlayerScepter: {
@@ -292,27 +278,18 @@ VitalBane: {
 	DisplayName: Vital Bane
 }
 
-LunarVoltageScepter: {
-	DisplayName: Lunar Voltage Scepter
-	Tooltip:
-		'''
-		Shoots a bouncing arc of lunar electricity that bounces off of tiles up to 10 times and pierces infinitely.
-		When thrown, it will electrify nearby enemies and will shoot lunar flares at the closest enemy.
-		'''
-}
-
 SilvaCrown: {
 	DisplayName: Silva Crown
-	Tooltip: 10% increased Scepter Critical Strike Chance
+	Tooltip: 10% increased Scepter Class critical strike chance
 	SetBonus:
 		'''
 		Summons a Silva Attendant.
-		The attendant will shoot out three Silva Hearts to defend you when the armor set bonus key is pressed.
+		The attendant will attack with you, and will boost your damage reduction when not attacking.
 		'''
 }
 
 ArsenalArrowT3: {
-	Tooltip: Explodes on death and releases homing sparks.
+	Tooltip: Explodes on death in a massive radius.
 	DisplayName: Arsenal Arrow
 }
 
@@ -328,17 +305,17 @@ ArsenalArrowT1: {
 
 AbyssalNeptuneBodyArmor: {
 	DisplayName: Abyssal Neptune Body Armor
-	Tooltip: ""
+	Tooltip: You emit light.
 }
 
 AbyssalNeptuneCuisses: {
 	DisplayName: Abyssal Neptune Cuisses
-	Tooltip: ""
+	Tooltip: Grants the effects of the Iron Boots
 }
 
 AbyssalNeptuneMask: {
 	DisplayName: Abyssal Neptune Mask
-	Tooltip: ""
+	Tooltip: 16% increased Scepter Class damage.
 }
 
 VictideHeaddress: {
@@ -348,7 +325,7 @@ VictideHeaddress: {
 
 SulfurousCrown: {
 	DisplayName: Sulfurous Crown
-	Tooltip: ""
+	Tooltip: Scepter class hits ignore 10 points of enemy defense.
 	SetBonus:
 		'''
 		Pressing the armor set bonus key will grant 10 seconds of sulfur empowerment.
@@ -358,22 +335,27 @@ SulfurousCrown: {
 
 SulfurousGarb: {
 	DisplayName: Sulfurous Garb
-	Tooltip: ""
+	Tooltip:
+		'''
+		Scepter Class damage increased by 9%.
+		Grants an enhanced thorns effect that inflicts irradiated onto attackers.
+		'''
 }
 
 BrimstoneScepter: {
-	Tooltip: ""
+	Tooltip: Shoots homing brimstone darts that create an area-of-effect explosion.
+	Profile: "[i:TalidCalamity/BrimstoneScepter] A brimstone shot."
 	DisplayName: Brimstone Scepter
 }
 
 NecrokidBoots: {
 	DisplayName: Necrokid Boots
-	Tooltip: ""
+	Tooltip: 5% increased critical strike chance.
 }
 
 NecrokidHead: {
 	DisplayName: Necrokid Head
-	Tooltip: 24% increased Critical Strike Chance.
+	Tooltip: 24% increased Scepter Class critical strike chance.
 	SetBonus:
 		'''
 		You gain a charge bar that you fill whenever dealing Scepter Class Damage.
@@ -384,7 +366,7 @@ NecrokidHead: {
 
 NecrokidPlates: {
 	DisplayName: Necrokid Plates
-	Tooltip: ""
+	Tooltip: 25% increased Scepter Class damage
 }
 
 Breaker: {
@@ -487,15 +469,38 @@ ApostasysPunishment: {
 
 DevotedHeartCharm: {
 	DisplayName: Devoted Heart Charm
-	Tooltip: ""
+	Tooltip:
+		'''
+		50% increased Scepter Class damage.
+		12% increased Scepter Class critical strike chance.
+		'''
 }
 
 BrimstoneScroll: {
 	DisplayName: Brimstone Scroll
-	Tooltip: Thrown scepters create three Brimstone Sigils on hit that fire a barrage of brimstone darts at enemies.
+	Tooltip: 
+	''' 
+	Thrown scepters create three Brimstone Sigils on hit that fire a barrage of brimstone darts at enemies.
+	Does not consume immunity frames.
+	''' 
 }
 
 Grandiosity: {
 	DisplayName: Grandiosity
+	Tooltip:
+		'''
+		Fires a grand trident. Hold to charge up more velocity and damage.
+		Grand tridents shock all nearby enemies on impact with an enemy or the ground.
+		Throws summon tesla orbs on hit that fire an obliteration ray at the struck enemy.
+		'''
+}
+
+AuricTeslaOrnamentedHelm: {
+	DisplayName: Auric Tesla Ornamented Helm
+	Tooltip: ""
+}
+
+BloodflareConduitHeadpiece: {
+	DisplayName: Bloodflare Conduit Headpiece
 	Tooltip: ""
 }

@@ -7,6 +7,7 @@ using BreadLibrary.Core.Graphics.Particles;
 using CalamityMod.Buffs.DamageOverTime;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using OpusLib;
 using Talid.Common;
 using Talid.Common.NPC_Folder;
 using Talid.Content.Buffs;
@@ -46,6 +47,7 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
         Vector2 StoredVelocity;
         public override void AI()
         {
+            Projectile.ResetExcessTrailPoints();
             if (StuckInNPC)
             {
                 if (stuck == null || !stuck.active || stuck.life < 1)
@@ -79,10 +81,17 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
                 }
             }
         }
+
+        float r = 0f;
         public override bool PreDraw(ref Color lightColor)
         {
+            r += 0.02f;
+            if (!StuckInNPC && !StuckInTile)
+            {
+                DTTrail.DrawTrail(Main.spriteBatch, DTAssetLib.Streak(5, true).Value, Projectile.OldCenter().ToList(), Projectile.oldRot.ToList(), 40f, Color.DeepSkyBlue, r);
+            }
 
-
+            Opus.DrawGlowOnProj(Projectile, Color.DeepSkyBlue with { A = 0 }, false, 0f);
             Main.EntitySpriteDraw(TextureAssets.Projectile[Projectile.type].Value, Projectile.Center - Main.screenPosition, null, Color.White with { A = 0 }, Projectile.rotation, TextureAssets.Projectile[Projectile.type].Value.Size() / 2, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }
@@ -127,7 +136,7 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
                     StoredVelocity = Projectile.oldVelocity;
                     stuckOffset = Projectile.Center - target.Center;
                     Projectile.netUpdate = true;
-                    SoundEngine.PlaySound(MoonlordWarnings.LaserFire with { PitchVariance = 0.3f, MaxInstances = 0 }, Projectile.Center);
+                    //SoundEngine.PlaySound(MoonlordWarnings.LaserFire with { PitchVariance = 0.3f, MaxInstances = 0, Volume = 0.5f }, Projectile.Center);
                     SoundEngine.PlaySound(DTAssetLib.Impacts.HeavyCrit with { PitchVariance = 0.3f, MaxInstances = 0 }, Projectile.Center);
                     StuckInNPC = true;
                 }
@@ -151,7 +160,7 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 
                 ShockNearby();
 
-                SoundEngine.PlaySound(MoonlordWarnings.LaserFire with { PitchVariance = 0.3f, MaxInstances = 0 }, Projectile.Center);
+                //SoundEngine.PlaySound(MoonlordWarnings.LaserFire with { PitchVariance = 0.3f, MaxInstances = 0, Volume = 0.5f }, Projectile.Center);
                 SoundEngine.PlaySound(DTAssetLib.Impacts.HeavyCrit with { PitchVariance = 0.3f, MaxInstances = 0 }, Projectile.Center);
                 StuckInTile = true;
             }
