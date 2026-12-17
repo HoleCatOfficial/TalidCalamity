@@ -86,7 +86,7 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
                 Projectile.Kill();
             }
 
-            Projectile.velocity *= 0.89f;
+            Projectile.velocity *= 0.87f;
 
             if (Projectile.timeLeft < 60)
             {
@@ -124,9 +124,14 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 
         PixelLayer IDrawPixelated.PixelLayer => PixelLayer.AbovePlayer;
 
+        public override void SetStaticDefaults()
+        {
+            DTUtils.CantTriggerEquipEffects[Type] = true;
+        }
         int dir = 0;
         public override void SetDefaults()
         {
+            Projectile.DamageType = ModContent.GetInstance<ScepterClass>();
             Projectile.width = 30;
             Projectile.height = 30;
             Projectile.friendly = true;
@@ -312,6 +317,7 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
             SoundEngine.PlaySound(SoundID.DD2_KoboldIgnite with { MaxInstances = 0 }, target.Center);
 
             target.AddBuff(ModContent.BuffType<AuricRebuke>(), 240);
+            target.immune[Projectile.owner] = 0;
         }
 
 

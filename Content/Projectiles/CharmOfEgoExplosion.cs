@@ -29,7 +29,7 @@ namespace TalidCalamity.Content.Projectiles
 
         public override void OnSpawn(IEntitySource source)
         {
-            SoundEngine.PlaySound(SoundID.DeerclopsIceAttack with { Volume = 1f }, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.Item92 with { Volume = 1f }, Projectile.Center);
             SoundEngine.PlaySound(SoundID.Item122 with { Volume = 0.8f }, Projectile.Center);
 
             LerpingBloomRingSharp Ring = new();

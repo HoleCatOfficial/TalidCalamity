@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using CalamityMod.NPCs.BrimstoneElemental;
+using Microsoft.Xna.Framework;
 using OpusLib;
 using OpusLib.Content.Helpers;
 using rail;
@@ -43,7 +44,7 @@ namespace TalidCalamity.Content.Equips.ScepterAccessories
         {
             if (Main.rand.NextBool(3))
             {
-                Opus.RadialSpreadProjectile(ModContent.ProjectileType<SulfurSign>(), 3, target.Center, (int)(projectile.damage * 0.2f), 2, 20f, target.whoAmI);
+                Opus.RadialSpreadProjectile(ModContent.ProjectileType<SulfurSign>(), 3, target.Center, (int)(projectile.damage * 0.2f), 2, 20f, target.whoAmI, offset: Main.rand.NextFloat(MathHelper.TwoPi));
             }
         }
     }

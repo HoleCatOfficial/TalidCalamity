@@ -140,8 +140,8 @@ namespace TalidCalamity.Content.Equips
         }
         public override void SetDefaults()
         {
-            Projectile.width = 200;
-            Projectile.height = 200;
+            Projectile.width = 16;
+            Projectile.height = 16;
             Projectile.friendly = true;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 60;
@@ -166,6 +166,7 @@ namespace TalidCalamity.Content.Equips
             else
             {
                 Projectile.ai[0] = 1;
+                Projectile.Resize(200, 200);
                 Projectile.Kill();
             }
         }
@@ -235,6 +236,7 @@ namespace TalidCalamity.Content.Equips
                     smokeGore.velocity -= Vector2.One;
                 }
                 Projectile.ai[1] = 1;
+                Projectile.Resize(200, 200);
             }
         }
     }

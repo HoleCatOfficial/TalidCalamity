@@ -38,7 +38,7 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
             Projectile.timeLeft = 240;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = true;
-            Projectile.extraUpdates = 2;
+            Projectile.extraUpdates = 3;
 
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 60;
@@ -52,7 +52,7 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
             {
                 if (stuck == null || !stuck.active || stuck.life < 1)
                 {
-                    Projectile.velocity = StoredVelocity;
+                    Projectile.Kill();
                     StuckInNPC = false;
                 }
 

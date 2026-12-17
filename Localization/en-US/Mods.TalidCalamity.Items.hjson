@@ -478,11 +478,11 @@ DevotedHeartCharm: {
 
 BrimstoneScroll: {
 	DisplayName: Brimstone Scroll
-	Tooltip: 
-	''' 
-	Thrown scepters create three Brimstone Sigils on hit that fire a barrage of brimstone darts at enemies.
-	Does not consume immunity frames.
-	''' 
+	Tooltip:
+		'''
+		Thrown scepters create three Brimstone Sigils on hit that fire a barrage of brimstone darts at enemies.
+		Does not consume immunity frames.
+		'''
 }
 
 Grandiosity: {
@@ -492,15 +492,29 @@ Grandiosity: {
 		Fires a grand trident. Hold to charge up more velocity and damage.
 		Grand tridents shock all nearby enemies on impact with an enemy or the ground.
 		Throws summon tesla orbs on hit that fire an obliteration ray at the struck enemy.
+
+		Charge speed does not benefit from use speed modifiers.
 		'''
 }
 
 AuricTeslaOrnamentedHelm: {
 	DisplayName: Auric Tesla Ornamented Helm
-	Tooltip: ""
+	Tooltip:
+		'''
+		20% increased Scepter Class damage.
+		Scepter Class attacks ignore 50 points of enemy defense.
+		'''
+	SetBonus:
+		'''
+		Grants the effects of the Tarragon Mane set, Silva Crown set, and Bloodflare Conduit Headpiece set.
+		Scepter Class hits have a chance to inflict Auric Rebuke for 14 seconds.
+		Scepter Class critical strikes create 3 tesla orbs that fire obliteration rays at the hit enemy.
+		The critical strike effect cannot be triggered with Grandiosity.
+		'''
 }
 
 BloodflareConduitHeadpiece: {
 	DisplayName: Bloodflare Conduit Headpiece
-	Tooltip: ""
+	Tooltip: a
+	SetBonus: Scepter Class hits have a chance to spawn blood orbs that reduce the duration of potion sickness.
 }

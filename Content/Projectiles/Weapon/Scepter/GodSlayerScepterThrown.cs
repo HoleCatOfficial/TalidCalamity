@@ -24,13 +24,14 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
             WidthDim = 84;
             HeightDim = 84;
             DustType = ModContent.DustType<CosmiliteBarDust>();
+            base.SetDefaults();
         }
 
 
-        SoundStyle Rot = new SoundStyle("Talid/Assets/Audio/SwordSounds/MagicSwing", 3) with { Volume = 0.75f, PitchVariance = 0.8f, MaxInstances = 0 };
-        public override void AI()
+        SoundStyle Rot = new SoundStyle("Talid/Assets/Audio/SwordSounds/MagicSwing", 3) with { Volume = 0.5f, PitchVariance = 0.8f, MaxInstances = 0 };
+
+        public override void DefaultBehaviour()
         {
-            base.AI();
             Player player = Main.player[Projectile.owner];
             Projectile.rotation += 0.8f * Projectile.direction;
 
@@ -41,7 +42,6 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
 
             Dust.NewDust(DustRect.TopLeft(), DustRect.Width, DustRect.Height, DustID.FireworksRGB, 0f, 0f, 0, CosmicBlue, 0.5f);
 
-            // Generate flying dust effect
             if (Main.rand.NextBool(3))
             {
                 if (Main.rand.NextBool(2))
@@ -68,12 +68,10 @@ namespace TalidCalamity.Content.Projectiles.Weapon.Scepter
                 Projectile.ai[2]--;
             }
 
-      
 
-    
         }
 
-     
+
 
         SoundStyle Hit = new SoundStyle("TalidCalamity/Audio/VoidScepterHit") with { Volume = 0.75f, PitchVariance = 0.8f };
 

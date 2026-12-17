@@ -41,6 +41,7 @@ namespace TalidCalamity.Content.Projectiles.player.Accessory
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 20;
             ProjectileID.Sets.TrailingMode[Type] = 3;
+            DTUtils.CantTriggerEquipEffects[Type] = true;
         }
 
         public override void SetDefaults()
@@ -52,7 +53,7 @@ namespace TalidCalamity.Content.Projectiles.player.Accessory
             Projectile.hostile = false;
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 240;
-            Projectile.tileCollide = true;
+            Projectile.tileCollide = false;
             Projectile.penetrate = 1;
         }
 
@@ -104,7 +105,7 @@ namespace TalidCalamity.Content.Projectiles.player.Accessory
 
         public override void SetStaticDefaults()
         {
-            
+            DTUtils.CantTriggerEquipEffects[Type] = true;
         }
 
         public override void OnSpawn(IEntitySource source)

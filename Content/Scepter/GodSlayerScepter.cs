@@ -31,8 +31,6 @@ namespace TalidCalamity.Content.Scepter
         {
             base.SetStaticDefaults();
 
-            ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
-            Opus.ItemChannel_RightChannel_LeftNot.Add(Type);
         }
 
         public override void SetDefaults()
@@ -53,8 +51,6 @@ namespace TalidCalamity.Content.Scepter
         public override void ShootDefaults()
         {
             base.ShootDefaults();
-
-            Item.channel = false;
             Item.useTime = 10;
             Item.useAnimation = 10;
         }
@@ -63,7 +59,7 @@ namespace TalidCalamity.Content.Scepter
         {
             base.ThrowDefaults();
 
-            Item.channel = true;
+
         }
 
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
